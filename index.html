@@ -1,1123 +1,1584 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>صدقة جارية | الحاج حسن مرسي عثمان</title>
-  <meta name="description" content="صدقة جارية على روح المغفور له بإذن الله الحاج حسن مرسي عثمان — أدعية نبوية صحيحة وحسنة ومسبحة استغفار" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="جدنا حسن" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>صدقة جارية | الحاج حسن مرسي عثمان</title>
+    <meta name="description" content="صدقة جارية على روح المغفور له بإذن الله الحاج حسن مرسي عثمان - أدعية نبوية مأثورة، أدعية لموتى المسلمين، أذكار ومسبحة إلكترونية">
+    <meta name="theme-color" id="meta-theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="جدنا حسن">
 
-  <!-- أيقونة التطبيق على الشاشة الرئيسية (تركيز على الوجه بملامح ظاهرة) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_512,h_512,f_png,q_auto/145772" />
-  <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_192,h_192,f_png,q_auto/145772" />
-  <link id="pwa-manifest" rel="manifest" href="" />
+    <!-- Apple Touch Icon cropped with face focus from Cloudinary -->
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_192,h_192,q_auto,f_png/145772">
 
-  <!-- الخطوط العربية: Amiri و Tajawal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <!-- Google Fonts: Amiri and Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            amiri: ['Amiri', 'serif'],
-            tajawal: ['Tajawal', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            DEFAULT: '#4f7765',
+                            hover: '#668f7b',
+                            mist: '#eef4f0',
+                            border: '#c8dcd1',
+                            ink: '#1f2924',
+                            muted: '#5a6962',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-  <style>
-    html, body {
-      background-color: #ffffff;
-      font-family: 'Tajawal', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    <style>
+        /* Calm sage-green light mode defaults */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #ffffff;
+            color: #1f2924;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
 
-    @keyframes duaFadeIn {
-      0% {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+        /* Soft muted eye-friendly dark mode palette */
+        html.dark-soft body {
+            background-color: #232927;
+            color: #e3e7e5;
+        }
 
-    .dua-animate {
-      animation: duaFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+        html.dark-soft .bg-white {
+            background-color: #2b3330 !important;
+        }
 
-    @keyframes toastSlideUp {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, 14px);
-      }
-      100% {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
-    }
+        html.dark-soft .bg-white\/95 {
+            background-color: rgba(43, 51, 48, 0.96) !important;
+        }
 
-    .toast-visible {
-      animation: toastSlideUp 0.25s ease-out forwards;
-    }
+        html.dark-soft .bg-white\/85 {
+            background-color: rgba(51, 60, 57, 0.9) !important;
+        }
 
-    @keyframes tasbeehPulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(0.96); }
-      100% { transform: scale(1); }
-    }
+        html.dark-soft .bg-\[\#eef4f0\],
+        html.dark-soft .bg-\[\#eef4f0\]\/75,
+        html.dark-soft .bg-\[\#eef4f0\]\/70,
+        html.dark-soft .bg-\[\#eef4f0\]\/65,
+        html.dark-soft .bg-\[\#eef4f0\]\/60 {
+            background-color: #333c39 !important;
+        }
 
-    .tasbeeh-tap {
-      animation: tasbeehPulse 0.16s ease-out;
-    }
-  </style>
+        html.dark-soft .bg-\[\#eef4f0\]\/40 {
+            background-color: rgba(51, 60, 57, 0.65) !important;
+        }
+
+        html.dark-soft .border-\[\#c8dcd1\],
+        html.dark-soft .border-\[\#c8dcd1\]\/80,
+        html.dark-soft .border-\[\#eef4f0\] {
+            border-color: #3e4945 !important;
+        }
+
+        html.dark-soft .bg-\[\#c8dcd1\] {
+            background-color: #3e4945 !important;
+        }
+
+        html.dark-soft .text-\[\#1f2924\] {
+            color: #e3e7e5 !important;
+        }
+
+        html.dark-soft .text-\[\#5a6962\] {
+            color: #a7b2ad !important;
+        }
+
+        html.dark-soft .text-\[\#2d473b\] {
+            color: #c7d6cf !important;
+        }
+
+        html.dark-soft .text-\[\#4f7765\] {
+            color: #7fa393 !important;
+        }
+
+        html.dark-soft .bg-\[\#4f7765\] {
+            background-color: #5b7e6f !important;
+        }
+
+        html.dark-soft .hover\:bg-\[\#668f7b\]:hover {
+            background-color: #6b9181 !important;
+        }
+
+        html.dark-soft #photo-fallback {
+            background-image: linear-gradient(to bottom, #333c39, #2b3330) !important;
+        }
+
+        html.dark-soft #toast-notification {
+            background-color: #333c39 !important;
+            color: #e3e7e5 !important;
+            border: 1px solid #3e4945;
+        }
+
+        .font-quran {
+            font-family: 'Amiri', serif;
+            line-height: 2.1;
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dua-animate {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .tasbih-btn:active {
+            transform: scale(0.96);
+        }
+    </style>
 </head>
-<body class="bg-white text-stone-800 min-h-screen flex flex-col antialiased selection:bg-amber-100 selection:text-stone-900">
+<body class="bg-white text-[#1f2924] antialiased selection:bg-[#eef4f0] selection:text-[#2d473b] min-h-screen flex flex-col justify-between pb-24">
 
-  <!-- نقطة صغيرة جداً وخفية في الزاوية العلوية اليسرى لإعادة إظهار لوحة صاحبة الصفحة -->
-  <button
-    id="owner-dot-btn"
-    type="button"
-    aria-label="إظهار لوحة الإحصائيات"
-    title="إظهار لوحة الإحصائيات"
-    class="hidden fixed top-3 left-3 z-50 w-2.5 h-2.5 rounded-full bg-stone-300/80 hover:bg-amber-600/70 transition-colors focus:outline-none"
-  ></button>
+    <!-- Discreet top-left dot shown only when owner panel is hidden -->
+    <button id="secret-reopen-dot" type="button" onclick="toggleOwnerModal(true)" title="إظهار الإحصائيات"
+        aria-label="إظهار لوحة الإحصائيات"
+        class="hidden fixed top-3 left-3 z-50 w-2.5 h-2.5 rounded-full bg-[#c8dcd1] hover:bg-[#4f7765] transition-colors duration-300 focus:outline-none"></button>
 
-  <!-- أيقونة تثبيت التطبيق في أعلى اليمين -->
-  <div id="install-app-wrap" class="fixed top-3 right-3 z-40">
-    <button
-      id="install-app-btn"
-      type="button"
-      aria-label="تثبيت كتطبيق على الموبايل"
-      title="تثبيت كتطبيق على الموبايل"
-      class="inline-flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 backdrop-blur-sm hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-600 shadow-sm transition-colors"
-    >
-      <svg class="w-4 h-4 text-amber-800/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-      </svg>
-      <span>تثبيت</span>
-    </button>
-  </div>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-12 pb-7 sm:py-11 flex flex-col items-center">
-
-    <!-- ١. الترويسة والصورة -->
-    <header class="w-full text-center mb-8 sm:mb-10">
-      <p class="font-amiri text-lg sm:text-xl text-amber-800/80 mb-3">
-        بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-      </p>
-
-      <div
-        id="memorial-header-trigger"
-        class="select-none cursor-default inline-block px-2 py-1 rounded-xl"
-      >
-        <h1 class="font-amiri text-2xl sm:text-3xl md:text-[34px] font-bold text-stone-900 leading-relaxed sm:leading-[1.65]">
-          صدقة جارية على روح المغفور له بإذن الله الحاج حسن مرسي عثمان
-        </h1>
-        <p class="mt-2 font-tajawal text-base sm:text-lg text-stone-500 font-medium tracking-wide">
-          مواليد ١١ فبراير ١٩٤٠ وتُوفّي ١٠ ديسمبر ٢٠٢٦
-        </p>
-      </div>
-
-      <!-- فاصل زخرفي بسيط -->
-      <div class="flex items-center justify-center gap-3 my-5">
-        <span class="h-px w-14 bg-stone-200"></span>
-        <span class="text-amber-700/60 text-xs">✦</span>
-        <span class="h-px w-14 bg-stone-200"></span>
-      </div>
-
-      <!-- إطار الصورة الهادئ بدون اقتصاص -->
-      <div class="mx-auto max-w-md w-full rounded-2xl border border-stone-200/80 bg-stone-50/40 p-2.5 sm:p-3 shadow-[0_6px_28px_rgba(28,25,23,0.04)]">
-        <div class="relative w-full h-64 sm:h-80 rounded-xl bg-white flex items-center justify-center overflow-hidden">
-          <img
-            id="memorial-photo"
-            src="https://res.cloudinary.com/sldbrcww/image/upload/f_auto,q_auto/145772"
-            alt="الحاج حسن مرسي عثمان رحمه الله"
-            class="w-full h-full object-contain rounded-lg"
-          />
-          <!-- البديل الأنيق عند تعذر تحميل الصورة -->
-          <div
-            id="photo-fallback"
-            class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 py-8 bg-stone-50/70 rounded-xl border border-dashed border-stone-200"
-          >
-            <svg class="w-14 h-14 text-amber-700/55 mb-3" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M32 6L38.5 22.5L55 23.5L42 34.5L46.5 51L32 41.5L17.5 51L22 34.5L9 23.5L25.5 22.5L32 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              <circle cx="32" cy="31" r="7" stroke="currentColor" stroke-width="1.4"/>
+    <!-- Top controls: Day/Night toggle + Install button -->
+    <div id="top-controls" class="fixed top-3 right-3 z-40 flex items-center gap-2">
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()"
+            aria-label="تبديل الوضع النهاري والليلي" title="الوضع الليلي / النهاري"
+            class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-white/95 backdrop-blur-xs border border-[#c8dcd1] text-[#1f2924] hover:text-[#4f7765] hover:bg-[#eef4f0]/60 shadow-2xs rounded-full transition-all duration-200 active:scale-95">
+            <!-- Moon icon (shown in light mode) -->
+            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 text-[#4f7765]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
             </svg>
-            <p class="font-amiri text-xl font-bold text-stone-800">الحاج حسن مرسي عثمان</p>
-            <p class="font-tajawal text-sm text-stone-500 mt-1">رحمه الله رحمةً واسعة وأسكنه فسيح جناته</p>
-          </div>
-        </div>
-      </div>
-
-    </header>
-
-    <!-- ٢. بطاقة الأدعية التفاعلية (٦٠٠ دعاء) -->
-    <section aria-label="بطاقة الأدعية التفاعلية" class="w-full">
-      <div
-        id="dua-card"
-        role="button"
-        tabindex="0"
-        aria-label="اضغط للانتقال إلى الدعاء التالي"
-        class="group relative w-full rounded-3xl border border-stone-200/90 bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_10px_35px_rgba(28,25,23,0.05)] hover:border-amber-700/35 hover:shadow-[0_14px_40px_rgba(161,124,66,0.09)] active:scale-[0.995] transition-all duration-200 cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-amber-700/30"
-      >
-        <!-- شريط علوي داخل البطاقة -->
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-400 mb-6">
-          <div class="flex items-center gap-2">
-            <span id="dua-grade-badge" class="inline-flex items-center font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/70 px-3 py-1 rounded-full">
-              صحيح
-            </span>
-            <span id="dua-source-badge" class="inline-flex items-center font-medium text-stone-500 bg-stone-50 border border-stone-200/70 px-3 py-1 rounded-full">
-              رواه مسلم
-            </span>
-          </div>
-          <span id="dua-counter" class="font-tajawal font-semibold text-stone-500 bg-stone-50 border border-stone-200/70 px-3 py-1 rounded-full">
-            ١ / ٤٢
-          </span>
-        </div>
-
-        <!-- تنبيه أمانة النقل -->
-        <p class="text-[11px] sm:text-xs text-stone-400 text-center mb-4 leading-relaxed">
-          مأخوذ من هدي النبي ﷺ ومُخصَّص للدعاء للمتوفى (وليس بالنص الحرفي للحديث)
-        </p>
-
-        <!-- نص الدعاء -->
-        <div class="min-h-[150px] sm:min-h-[170px] flex items-center justify-center text-center">
-          <p
-            id="dua-text"
-            class="font-amiri text-2xl sm:text-[27px] leading-[2.05] sm:leading-[2.1] text-stone-800 dua-animate"
-          ></p>
-        </div>
-
-        <!-- تلميح اللمس وأزرار السابق / التالي -->
-        <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2 text-xs text-stone-400">
-          <button
-            id="prev-dua-btn"
-            type="button"
-            aria-label="الدعاء السابق"
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-stone-100 hover:text-stone-700 transition-colors"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            <!-- Sun icon (shown in dark mode) -->
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-[#d4b895]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <span>السابق</span>
-          </button>
-
-          <span class="inline-flex items-center gap-1.5 text-center group-hover:text-amber-800/75 transition-colors">
-            <svg class="w-4 h-4 hidden sm:inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
-            </svg>
-            <span>اضغط في البطاقة للدعاء التالي</span>
-          </span>
-
-          <button
-            id="next-dua-btn"
-            type="button"
-            aria-label="الدعاء التالي"
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-stone-100 hover:text-stone-700 transition-colors"
-          >
-            <span>التالي</span>
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-
-    </section>
-
-    <!-- ٣. المسبحة الإلكترونية (استغفار وذكر عن جدنا حسن) -->
-    <section aria-label="المسبحة الإلكترونية للاستغفار" class="w-full mt-8">
-      <div class="rounded-3xl border border-stone-200/90 bg-stone-50/45 px-5 py-7 sm:px-8 sm:py-8 shadow-[0_8px_30px_rgba(28,25,23,0.03)] text-center">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs sm:text-sm font-bold text-stone-700">مسبحة الاستغفار والذكر</span>
-          <button
-            id="tasbeeh-reset-btn"
-            type="button"
-            class="text-xs text-stone-500 hover:text-stone-800 bg-white border border-stone-200 px-3 py-1 rounded-full transition-colors"
-          >
-            تصفير العداد
-          </button>
-        </div>
-
-        <!-- اختيار صيغة الذكر -->
-        <div id="dhikr-pills" class="flex flex-wrap items-center justify-center gap-2 mb-6"></div>
-
-        <!-- زر المسبحة الدائري -->
-        <div class="flex flex-col items-center">
-          <button
-            id="tasbeeh-tap-btn"
-            type="button"
-            aria-label="اضغط للتسبيح والاستغفار"
-            class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-white border-2 border-amber-700/25 shadow-[0_10px_30px_rgba(161,124,66,0.10)] hover:border-amber-700/45 active:scale-95 transition-all flex flex-col items-center justify-center px-4 select-none focus:outline-none focus:ring-2 focus:ring-amber-700/30"
-          >
-            <span id="tasbeeh-count" class="font-tajawal text-4xl sm:text-5xl font-extrabold text-stone-900">٠</span>
-            <span class="text-xs text-amber-800/80 font-medium mt-2">اضغط للاستغفار</span>
-          </button>
-
-          <p id="active-dhikr-label" class="font-amiri text-xl sm:text-2xl text-stone-800 mt-5 leading-relaxed"></p>
-          <p id="tasbeeh-cycle-hint" class="text-xs text-stone-400 mt-1">الدورة الحالية: ٠ / ٣٣</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ٤. لوحة الإحصائيات السرية الخاصة بصاحبة الصفحة فقط -->
-    <section
-      id="owner-panel"
-      class="hidden w-full mt-10 rounded-3xl border border-stone-200 bg-stone-50/75 p-5 sm:p-6 shadow-sm"
-      aria-label="لوحة الإحصائيات الخاصة"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200/80">
-        <div>
-          <h2 class="font-tajawal text-base sm:text-lg font-bold text-stone-800">لوحة الإحصائيات الخاصة</h2>
-          <p id="storage-mode-badge" class="text-xs text-stone-500 mt-0.5">
-            النظام المحلي النشط (مع استبعاد زياراتك تماماً)
-          </p>
-        </div>
-        <button
-          id="hide-owner-panel-btn"
-          type="button"
-          class="text-xs sm:text-sm font-medium text-stone-600 hover:text-stone-900 bg-white border border-stone-200 px-3.5 py-1.5 rounded-xl transition-colors"
-        >
-          إخفاء اللوحة
         </button>
-      </div>
 
-      <!-- العداد الحي ونسخ رابط العائلة -->
-      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-        <div class="rounded-2xl bg-white border border-stone-200/80 p-4 flex flex-col justify-center">
-          <span class="text-xs text-stone-500">إجمالي مرات فتح الرابط (الزوار الخارجيون)</span>
-          <span id="visitor-total-count" class="font-tajawal text-3xl font-extrabold text-stone-900 mt-1">٠</span>
+        <div id="install-container">
+            <button id="install-btn" type="button" onclick="handleInstallClick()"
+                class="flex items-center gap-1.5 bg-white/95 backdrop-blur-xs border border-[#c8dcd1] text-[#1f2924] hover:text-[#4f7765] hover:bg-[#eef4f0]/60 shadow-2xs px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#4f7765]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>تثبيت</span>
+            </button>
         </div>
-
-        <div class="rounded-2xl bg-white border border-stone-200/80 p-4 flex flex-col justify-between gap-3">
-          <span class="text-xs text-stone-500">مشاركة آمنة مع العائلة (بدون وضع المالك)</span>
-          <button
-            id="copy-family-link-btn"
-            type="button"
-            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-sm font-medium px-4 py-2.5 transition-colors"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-            </svg>
-            <span>نسخ رابط العائلة</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- قائمة آخر أوقات دخول الزوار -->
-      <div class="mt-5 rounded-2xl bg-white border border-stone-200/80 p-4">
-        <h3 class="text-xs sm:text-sm font-bold text-stone-700 mb-3">آخر أوقات دخول الزوار</h3>
-        <ul id="visitor-logs-list" class="space-y-2 text-sm text-stone-600 max-h-56 overflow-y-auto"></ul>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- تذييل الصفحة بالحديث الشريف -->
-  <footer class="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-2 pb-10 text-center">
-    <div class="border-t border-stone-100 pt-7">
-      <p class="font-amiri text-base sm:text-lg text-stone-700 leading-[1.95]">
-        «إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»
-      </p>
-      <p class="mt-2 font-tajawal text-xs sm:text-sm text-stone-400">
-        نسألكم الدعاء بالرحمة والمغفرة للحاج حسن مرسي عثمان
-      </p>
     </div>
-  </footer>
 
-  <!-- نافذة تعليمات تثبيت التطبيق على الموبايل -->
-  <div
-    id="install-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="install-modal-title"
-    class="hidden fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-4"
-  >
-    <div class="w-full max-w-md rounded-3xl bg-white border border-stone-200 p-6 shadow-xl text-right">
-      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
-        <h3 id="install-modal-title" class="font-tajawal text-base sm:text-lg font-bold text-stone-900">
-          تثبيت الصفحة كتطبيق على الموبايل
-        </h3>
-        <button
-          id="close-install-modal-btn"
-          type="button"
-          aria-label="إغلاق"
-          class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-sm"
-        >
-          ✕
-        </button>
-      </div>
+    <!-- Main Page Content -->
+    <main class="w-full max-w-2xl mx-auto px-4 pt-14 pb-6 sm:pt-16 sm:pb-10 flex-grow">
 
-      <div class="mt-4 space-y-4 text-sm text-stone-600 leading-relaxed">
-        <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3.5">
-          <p class="font-bold text-stone-800 mb-1">على هواتف أندرويد (Chrome):</p>
-          <p>اضغط على علامة الثلاث نقاط <strong>⋮</strong> في أعلى المتصفح، ثم اختر <strong>الإضافة إلى الشاشة الرئيسية</strong> (Add to Home screen).</p>
+        <!-- 1. Header & Memorial Frame -->
+        <header class="text-center mb-8 sm:mb-10">
+            <p class="font-quran text-xl sm:text-2xl text-[#4f7765] font-bold mb-4 tracking-wide">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+            </p>
+
+            <!-- Two-line memorial text in Amiri font with full tashkeel (triple-tap opens owner panel) -->
+            <div id="memorial-header-text" class="cursor-pointer select-none py-2 px-2 rounded-2xl transition-colors active:bg-[#eef4f0]/70">
+                <h1 class="font-quran text-2xl sm:text-3xl md:text-[33px] font-bold text-[#1f2924] leading-relaxed mb-2">
+                    صَدَقَةٌ جَارِيَةٌ عَلَى رُوحِ المَغْفُورِ لَهُ بِإِذْنِ اللَّهِ الحَاجِّ حَسَن مُرْسِي عُثْمَان
+                </h1>
+                <p class="font-quran text-lg sm:text-xl md:text-2xl text-[#5a6962] font-normal">
+                    مَوَالِيدُ ١١ فِبْرَايِر ١٩٤٠ وَتُوُفِّيَ ١٠ دِيسِمْبِر ٢٠٢٦
+                </p>
+            </div>
+
+            <!-- Calm frame with full uncropped image (object-contain) + automatic fallback -->
+            <div class="mt-6 flex justify-center">
+                <div class="relative w-full max-w-xs sm:max-w-sm bg-[#eef4f0]/70 border border-[#c8dcd1] rounded-3xl p-2.5 shadow-[0_4px_20px_-4px_rgba(79,119,101,0.08)]">
+                    <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden bg-white flex items-center justify-center">
+                        <img id="deceased-photo"
+                            src="https://res.cloudinary.com/sldbrcww/image/upload/f_auto,q_auto/145772"
+                            alt="المغفور له بإذن الله الحاج حسن مرسي عثمان"
+                            class="w-full h-full object-contain transition-opacity duration-500"
+                            onerror="handleImageError(this)">
+
+                        <div id="photo-fallback" class="hidden flex-col items-center justify-center text-center p-6 w-full h-full bg-gradient-to-b from-[#eef4f0] to-white">
+                            <div class="w-16 h-16 rounded-full bg-[#eef4f0] border border-[#c8dcd1] flex items-center justify-center mb-3 text-[#4f7765]">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                                </svg>
+                            </div>
+                            <p class="font-quran text-lg font-bold text-[#1f2924]">الحَاجُّ حَسَن مُرْسِي عُثْمَان</p>
+                            <p class="text-xs text-[#5a6962] mt-1">رحمه الله رحمةً واسعة وأسكنه فسيح جناته</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="w-24 h-px bg-[#c8dcd1] mx-auto my-7"></div>
+
+        <!-- ===================================================================
+             Tab 1: «جدنا حسن» (3-tab Supplications + Grandfather Tasbih)
+             =================================================================== -->
+        <div id="page-home" class="page-section dua-animate">
+            <section aria-labelledby="duas-section-title" class="mb-10">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 id="duas-section-title" class="text-base sm:text-lg font-bold text-[#1f2924] flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#4f7765]"></span>
+                        <span>أدعية نبوية مأثورة لجدنا حسن</span>
+                    </h2>
+                    <span id="dua-counter" class="text-xs sm:text-sm font-bold text-[#2d473b] bg-[#eef4f0] border border-[#c8dcd1] px-3 py-1 rounded-full">
+                        ١ / ١٠
+                    </span>
+                </div>
+
+                <!-- Interactive Supplication Card -->
+                <div id="dua-card" onclick="nextDua()" role="button" tabindex="0" aria-label="اضغط للانتقال إلى الدعاء التالي"
+                    class="group relative bg-white border border-[#c8dcd1] hover:border-[#668f7b] rounded-3xl p-5 sm:p-8 shadow-[0_8px_30px_rgb(79,119,101,0.05)] transition-all duration-300 cursor-pointer select-none min-h-[320px] sm:min-h-[340px] flex flex-col justify-between">
+
+                    <div>
+                        <!-- 3 small tabs -->
+                        <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-[#eef4f0] p-1 rounded-2xl mb-4 border border-[#c8dcd1]" onclick="event.stopPropagation()">
+                            <button type="button" id="tab-bukhari" onclick="selectDuaCategory('bukhari')"
+                                class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-white text-[#2d473b] shadow-2xs">
+                                صحيح البخاري
+                            </button>
+                            <button type="button" id="tab-muslim" onclick="selectDuaCategory('muslim')"
+                                class="py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#5a6962] hover:text-[#1f2924]">
+                                صحيح مسلم
+                            </button>
+                            <button type="button" id="tab-other" onclick="selectDuaCategory('other')"
+                                class="py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#5a6962] hover:text-[#1f2924]">
+                                أدعية أخرى
+                            </button>
+                        </div>
+
+                        <!-- Grade and Source -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span id="dua-grade" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#eef4f0] text-[#4f7765] border border-[#c8dcd1]">
+                                    صحيح
+                                </span>
+                                <span id="dua-source" class="text-xs sm:text-sm text-[#5a6962] font-medium">
+                                    صحيح البخاري
+                                </span>
+                            </div>
+                            <span class="text-[11px] text-[#5a6962] group-hover:text-[#4f7765] transition-colors">
+                                اضغط داخل البطاقة للتالي
+                            </span>
+                        </div>
+
+                        <!-- Mandatory note above supplication text -->
+                        <p class="text-[11px] sm:text-xs text-[#5a6962] bg-[#eef4f0]/65 border border-[#c8dcd1]/80 rounded-xl px-3 py-1.5 mb-5 text-center">
+                            مأخوذ من هدي النبي ﷺ ومُخصَّص للدعاء للمتوفى (وليس بالنص الحرفي للحديث)
+                        </p>
+                    </div>
+
+                    <!-- Supplication Text -->
+                    <div id="dua-text-wrapper" class="my-auto py-2 text-center dua-animate">
+                        <p id="dua-text" class="font-quran text-xl sm:text-2xl md:text-[26px] text-[#1f2924] font-normal leading-[2.15]"></p>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-5 pt-2">
+                        <div class="w-full bg-[#eef4f0] h-1.5 rounded-full overflow-hidden">
+                            <div id="dua-progress" class="bg-[#4f7765] h-full transition-all duration-300 rounded-full" style="width: 10%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previous & Next buttons below card -->
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button type="button" onclick="prevDua()"
+                        class="flex-1 max-w-[150px] flex items-center justify-center gap-2 bg-white hover:bg-[#eef4f0]/70 text-[#1f2924] border border-[#c8dcd1] rounded-2xl py-3 px-4 text-sm font-medium shadow-2xs transition-all active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#5a6962]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                        <span>السابق</span>
+                    </button>
+
+                    <button type="button" onclick="nextDua()"
+                        class="flex-1 max-w-[150px] flex items-center justify-center gap-2 bg-[#4f7765] hover:bg-[#668f7b] text-white rounded-2xl py-3 px-4 text-sm font-medium shadow-2xs transition-all active:scale-95">
+                        <span>التالي</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <div class="w-24 h-px bg-[#c8dcd1] mx-auto my-8"></div>
+
+            <!-- Grandfather Tasbih: 3 supplications stacked vertically for «جدنا حسن» -->
+            <section aria-labelledby="tasbih-section-title" class="bg-[#eef4f0]/65 border border-[#c8dcd1] rounded-3xl p-5 sm:p-7">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 id="tasbih-section-title" class="text-base sm:text-lg font-bold text-[#1f2924] flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#4f7765]"></span>
+                        <span>مسبحة الدعاء لجدنا حسن</span>
+                    </h2>
+                    <button type="button" onclick="resetHasanTasbih()"
+                        class="text-xs text-[#5a6962] hover:text-red-600 bg-white border border-[#c8dcd1] px-3 py-1.5 rounded-full transition-colors flex items-center gap-1 active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>تصفير</span>
+                    </button>
+                </div>
+
+                <div class="mb-6">
+                    <p class="text-xs text-[#5a6962] mb-2.5">اختر دعاءً لجدنا حسن لتكراره عبر دائرة اللمس:</p>
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="selectHasanTasbihDua(0)"
+                            class="hasan-tasbih-option w-full text-right font-quran text-lg sm:text-xl px-4 py-3 rounded-2xl border transition-all duration-200 flex items-center justify-between bg-white border-[#4f7765] text-[#2d473b] shadow-2xs">
+                            <span>اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن وَارْحَمْهُ رَحْمَةً وَاسِعَةً</span>
+                            <span class="hasan-tasbih-badge text-xs font-tajawal font-bold bg-[#eef4f0] text-[#4f7765] px-2.5 py-0.5 rounded-full border border-[#c8dcd1]">٠</span>
+                        </button>
+
+                        <button type="button" onclick="selectHasanTasbihDua(1)"
+                            class="hasan-tasbih-option w-full text-right font-quran text-lg sm:text-xl px-4 py-3 rounded-2xl border transition-all duration-200 flex items-center justify-between bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            <span>اللَّهُمَّ نَوِّرْ قَبْرَ جَدِّنَا حَسَن وَآنِسْ وَحْشَتَهُ</span>
+                            <span class="hasan-tasbih-badge text-xs font-tajawal font-medium bg-[#eef4f0] text-[#5a6962] px-2.5 py-0.5 rounded-full">٠</span>
+                        </button>
+
+                        <button type="button" onclick="selectHasanTasbihDua(2)"
+                            class="hasan-tasbih-option w-full text-right font-quran text-lg sm:text-xl px-4 py-3 rounded-2xl border transition-all duration-200 flex items-center justify-between bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            <span>اللَّهُمَّ اجْمَعْنَا بِجَدِّنَا حَسَن فِي الْفِرْدَوْسِ الْأَعْلَى</span>
+                            <span class="hasan-tasbih-badge text-xs font-tajawal font-medium bg-[#eef4f0] text-[#5a6962] px-2.5 py-0.5 rounded-full">٠</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center mb-4 px-2">
+                    <p id="active-hasan-tasbih-title" class="font-quran text-xl sm:text-2xl font-bold text-[#2d473b] leading-relaxed">
+                        اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن وَارْحَمْهُ رَحْمَةً وَاسِعَةً
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center justify-center my-2">
+                    <button type="button" onclick="incrementHasanTasbih()"
+                        class="tasbih-btn relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-white border-4 border-[#eef4f0] hover:border-[#c8dcd1] shadow-[0_10px_30px_-5px_rgba(79,119,101,0.14)] flex flex-col items-center justify-center transition-all duration-150 focus:outline-none select-none cursor-pointer">
+                        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="46" fill="none" stroke="#eef4f0" stroke-width="3"></circle>
+                            <circle id="hasan-tasbih-ring" cx="50" cy="50" r="46" fill="none" stroke="#4f7765" stroke-width="3"
+                                stroke-dasharray="289.02" stroke-dashoffset="289.02" stroke-linecap="round"
+                                class="transition-all duration-200"></circle>
+                        </svg>
+
+                        <span class="text-xs text-[#5a6962] mb-1">عدد الدعاء</span>
+                        <span id="hasan-tasbih-total" class="text-4xl sm:text-5xl font-bold text-[#1f2924] tracking-tight">٠</span>
+                        <span id="hasan-tasbih-cycle" class="mt-2 text-xs font-medium text-[#2d473b] bg-[#eef4f0] border border-[#c8dcd1] px-2.5 py-0.5 rounded-full">
+                            الدورة: ٠ / ٣٣
+                        </span>
+                    </button>
+                    <p class="text-xs text-[#5a6962] mt-4">اضغط على الدائرة لتكرار الدعاء لجدنا حسن</p>
+                </div>
+            </section>
         </div>
 
-        <div class="rounded-2xl bg-stone-50 border border-stone-200/70 p-3.5">
-          <p class="font-bold text-stone-800 mb-1">على هواتف آيفون (Safari):</p>
-          <p>اضغط على زر <strong>المشاركة</strong> في أسفل الشاشة، ثم اختر <strong>إضافة إلى الصفحة الرئيسية</strong> (Add to Home Screen).</p>
-        </div>
-      </div>
+        <!-- ===================================================================
+             Tab 2: «موتى المسلمين» (10 general supplications for all Muslim deceased)
+             =================================================================== -->
+        <div id="page-muslim-dead" class="page-section hidden dua-animate">
+            <section aria-labelledby="muslim-dead-title">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 id="muslim-dead-title" class="text-base sm:text-lg font-bold text-[#1f2924] flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#4f7765]"></span>
+                        <span>أدعية لموتى المسلمين عامة</span>
+                    </h2>
+                    <span id="dead-counter" class="text-xs sm:text-sm font-bold text-[#2d473b] bg-[#eef4f0] border border-[#c8dcd1] px-3 py-1 rounded-full">
+                        ١ / ١٠
+                    </span>
+                </div>
 
-      <button
-        id="install-modal-ok-btn"
-        type="button"
-        class="mt-5 w-full rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium py-3 transition-colors"
-      >
-        حسناً، فهمت
-      </button>
+                <p class="text-xs text-[#5a6962] mb-4 px-1">
+                    صدقةً جارية عن روح جدنا الحاج حسن مرسي عثمان ولجميع موتى المسلمين والمسلمات.
+                </p>
+
+                <div id="dead-card" onclick="nextDeadDua()" role="button" tabindex="0"
+                    class="group relative bg-white border border-[#c8dcd1] hover:border-[#668f7b] rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgb(79,119,101,0.05)] transition-all duration-300 cursor-pointer select-none min-h-[290px] sm:min-h-[310px] flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#eef4f0] text-[#4f7765] border border-[#c8dcd1]">
+                            دعاء جامع للمسلمين
+                        </span>
+                        <span class="text-[11px] text-[#5a6962] group-hover:text-[#4f7765] transition-colors">
+                            اضغط للتالي
+                        </span>
+                    </div>
+
+                    <div id="dead-text-wrapper" class="my-auto py-3 text-center dua-animate">
+                        <p id="dead-text" class="font-quran text-xl sm:text-2xl md:text-[26px] text-[#1f2924] font-normal leading-[2.15]"></p>
+                    </div>
+
+                    <div class="mt-5 pt-2">
+                        <div class="w-full bg-[#eef4f0] h-1.5 rounded-full overflow-hidden">
+                            <div id="dead-progress" class="bg-[#4f7765] h-full transition-all duration-300 rounded-full" style="width: 10%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <button type="button" onclick="prevDeadDua()"
+                        class="flex-1 max-w-[150px] flex items-center justify-center gap-2 bg-white hover:bg-[#eef4f0]/70 text-[#1f2924] border border-[#c8dcd1] rounded-2xl py-3 px-4 text-sm font-medium shadow-2xs transition-all active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#5a6962]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                        <span>السابق</span>
+                    </button>
+
+                    <button type="button" onclick="nextDeadDua()"
+                        class="flex-1 max-w-[150px] flex items-center justify-center gap-2 bg-[#4f7765] hover:bg-[#668f7b] text-white rounded-2xl py-3 px-4 text-sm font-medium shadow-2xs transition-all active:scale-95">
+                        <span>التالي</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================
+             Tab 3: «الأذكار والتسبيح» (Morning, Evening, Sleep + General Tasbih)
+             =================================================================== -->
+        <div id="page-adhkar" class="page-section hidden dua-animate">
+            <section aria-labelledby="adhkar-section-title">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 id="adhkar-section-title" class="text-base sm:text-lg font-bold text-[#1f2924] flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#4f7765]"></span>
+                        <span>الأذكار والتسبيح صدقةً لجدنا حسن</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[#eef4f0] p-1.5 rounded-2xl mb-6 border border-[#c8dcd1]">
+                    <button type="button" id="adhkar-tab-morning" onclick="selectAdhkarTab('morning')"
+                        class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-[#2d473b] shadow-2xs">
+                        أذكار الصباح
+                    </button>
+                    <button type="button" id="adhkar-tab-evening" onclick="selectAdhkarTab('evening')"
+                        class="py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#5a6962] hover:text-[#1f2924]">
+                        أذكار المساء
+                    </button>
+                    <button type="button" id="adhkar-tab-sleep" onclick="selectAdhkarTab('sleep')"
+                        class="py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#5a6962] hover:text-[#1f2924]">
+                        أذكار ما قبل النوم
+                    </button>
+                    <button type="button" id="adhkar-tab-tasbih" onclick="selectAdhkarTab('tasbih')"
+                        class="py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#5a6962] hover:text-[#1f2924]">
+                        المسبحة الشاملة
+                    </button>
+                </div>
+
+                <div id="adhkar-list-container" class="space-y-3.5"></div>
+
+                <div id="general-tasbih-container" class="hidden bg-[#eef4f0]/65 border border-[#c8dcd1] rounded-3xl p-5 sm:p-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm sm:text-base font-bold text-[#1f2924]">اختر صيغة الذكر والتسبيح:</h3>
+                        <button type="button" onclick="resetGeneralTasbih()"
+                            class="text-xs text-[#5a6962] hover:text-red-600 bg-white border border-[#c8dcd1] px-3 py-1.5 rounded-full transition-colors flex items-center gap-1 active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>تصفير</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button type="button" onclick="selectGeneralFormula(0)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold border transition-all bg-white border-[#4f7765] text-[#2d473b] shadow-2xs">
+                            سُبْحَانَ اللَّهِ
+                        </button>
+                        <button type="button" onclick="selectGeneralFormula(1)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            الْحَمْدُ لِلَّهِ
+                        </button>
+                        <button type="button" onclick="selectGeneralFormula(2)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            لَا إِلَهَ إِلَّا اللَّهُ
+                        </button>
+                        <button type="button" onclick="selectGeneralFormula(3)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            اللَّهُ أَكْبَرُ
+                        </button>
+                        <button type="button" onclick="selectGeneralFormula(4)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ
+                        </button>
+                        <button type="button" onclick="selectGeneralFormula(5)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            أَسْتَغْفِرُ اللَّهَ
+                        </button>
+                        <button type="button" onclick="selectGeneralFormula(6)" class="gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
+                            اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ
+                        </button>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <p id="active-gen-title" class="font-quran text-xl sm:text-2xl font-bold text-[#2d473b]">
+                            سُبْحَانَ اللَّهِ
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center my-2">
+                        <button type="button" onclick="incrementGeneralTasbih()"
+                            class="tasbih-btn relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-white border-4 border-[#eef4f0] hover:border-[#c8dcd1] shadow-[0_10px_30px_-5px_rgba(79,119,101,0.14)] flex flex-col items-center justify-center transition-all duration-150 focus:outline-none select-none cursor-pointer">
+                            <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="46" fill="none" stroke="#eef4f0" stroke-width="3"></circle>
+                                <circle id="gen-tasbih-ring" cx="50" cy="50" r="46" fill="none" stroke="#4f7765" stroke-width="3"
+                                    stroke-dasharray="289.02" stroke-dashoffset="289.02" stroke-linecap="round"
+                                    class="transition-all duration-200"></circle>
+                            </svg>
+
+                            <span class="text-xs text-[#5a6962] mb-1">العدد الإجمالي</span>
+                            <span id="gen-tasbih-total" class="text-4xl sm:text-5xl font-bold text-[#1f2924] tracking-tight">٠</span>
+                            <span id="gen-tasbih-cycle" class="mt-2 text-xs font-medium text-[#2d473b] bg-[#eef4f0] border border-[#c8dcd1] px-2.5 py-0.5 rounded-full">
+                                الدورة: ٠ / ٣٣
+                            </span>
+                        </button>
+                        <p class="text-xs text-[#5a6962] mt-4">اضغط على الدائرة للتسبيح بنية الصدقة عن جدنا حسن</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 4. Footer -->
+    <footer class="w-full border-t border-[#c8dcd1] bg-[#eef4f0]/60 py-8 px-4 text-center">
+        <div class="max-w-xl mx-auto">
+            <p class="font-quran text-base sm:text-lg text-[#1f2924] leading-relaxed mb-3">
+                «إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»
+            </p>
+            <p class="text-xs text-[#5a6962] mb-3">رواه مسلم</p>
+            <div class="w-12 h-px bg-[#c8dcd1] mx-auto my-3"></div>
+            <p class="text-sm sm:text-base font-bold text-[#2d473b]">
+                نسألكم الدعاء بالرحمة والمغفرة للحاج حسن مرسي عثمان
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation Bar (3 Main Sections) -->
+    <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#c8dcd1] shadow-[0_-4px_20px_rgba(79,119,101,0.05)]">
+        <div class="max-w-2xl mx-auto grid grid-cols-3 px-2 py-1.5">
+            <button type="button" id="nav-home" onclick="switchMainSection('home')"
+                class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#2d473b] bg-[#eef4f0] font-bold transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                <span class="text-xs">جدنا حسن</span>
+            </button>
+
+            <button type="button" id="nav-muslim-dead" onclick="switchMainSection('muslim-dead')"
+                class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#5a6962] hover:text-[#4f7765] font-medium transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span class="text-xs">موتى المسلمين</span>
+            </button>
+
+            <button type="button" id="nav-adhkar" onclick="switchMainSection('adhkar')"
+                class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#5a6962] hover:text-[#4f7765] font-medium transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span class="text-xs">الأذكار والتسبيح</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification"
+        class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#1f2924]/95 text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-lg whitespace-nowrap">
+        تقبل الله طاعتكم
     </div>
-  </div>
 
-  <!-- إشعار منبثق (Toast) -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-lg whitespace-nowrap"
-  ></div>
+    <!-- Install Instructions Modal (Android & iOS) -->
+    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-[#1f2924]/40 backdrop-blur-2xs flex items-center justify-center p-4">
+        <div class="bg-white border border-[#c8dcd1] rounded-3xl max-w-sm w-full p-6 shadow-xl text-right">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-[#1f2924]">تثبيت التطبيق على هاتفك</h3>
+                <button type="button" onclick="closeInstallModal()" class="text-[#5a6962] hover:text-[#1f2924] p-1 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p class="text-sm text-[#5a6962] mb-4 leading-relaxed">
+                لإضافة صفحة <strong class="text-[#1f2924]">«جدنا حسن»</strong> إلى شاشتك الرئيسية لسهولة الوصول والدعاء:
+            </p>
+            <div class="space-y-3 text-xs sm:text-sm text-[#1f2924] bg-[#eef4f0]/75 p-4 rounded-2xl border border-[#c8dcd1]">
+                <div>
+                    <p class="font-bold text-[#4f7765] mb-1">لأجهزة آيفون (Safari):</p>
+                    <p>اضغط على زر المشاركة <span class="inline-block px-1.5 py-0.5 bg-white border border-[#c8dcd1] rounded text-xs">⍐</span> أسفل الشاشة، ثم اختر <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</p>
+                </div>
+                <div class="border-t border-[#c8dcd1] pt-2.5">
+                    <p class="font-bold text-[#4f7765] mb-1">لأجهزة أندرويد (Chrome):</p>
+                    <p>اضغط على قائمة الخيارات <span class="inline-block px-1.5 py-0.5 bg-white border border-[#c8dcd1] rounded text-xs">⋮</span> أعلى المتصفح، ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«الإضافة إلى الشاشة الرئيسية»</strong>.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeInstallModal()" class="mt-5 w-full bg-[#4f7765] hover:bg-[#668f7b] text-white font-medium py-2.5 rounded-2xl text-sm transition-colors">
+                حسناً، فهمت
+            </button>
+        </div>
+    </div>
 
-  <script>
-    (function () {
-      'use strict';
+    <!-- Secret Owner Statistics Modal -->
+    <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-[#1f2924]/50 backdrop-blur-2xs flex items-center justify-center p-4">
+        <div class="bg-white border border-[#c8dcd1] rounded-3xl max-w-md w-full p-6 shadow-2xl text-right max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-[#eef4f0]">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#1f2924]">إحصائيات الزوار (لوحة خاصة)</h3>
+                    <p class="text-xs text-[#5a6962]">يتم استبعاد زياراتك تلقائياً من العداد</p>
+                </div>
+                <span class="text-[11px] font-bold bg-[#eef4f0] text-[#2d473b] px-2.5 py-1 rounded-full border border-[#c8dcd1]">
+                    وضع المالك
+                </span>
+            </div>
 
-      /* =====================================================================
-       * إعداد Firebase Firestore مستقبلاً (معطّل حالياً بناءً على طلبك):
-       * لإرجاع الربط لاحقاً:
-       * 1) أضف سكربت Firebase App و Firestore من CDN.
-       * 2) ضع بيانات مشروعك الجديد في FIREBASE_CONFIG واجعل FIREBASE_ENABLED = true.
-       * ===================================================================== */
-      const FIREBASE_ENABLED = false;
-      const FIREBASE_CONFIG = {
-        // apiKey: "",
-        // authDomain: "",
-        // projectId: "",
-        // storageBucket: "",
-        // messagingSenderId: "",
-        // appId: ""
-      };
+            <div class="my-4 bg-[#eef4f0]/75 border border-[#c8dcd1] rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-[#5a6962]">إجمالي الزيارات الخارجية المسجلة</p>
+                    <p id="owner-visits-count" class="text-2xl sm:text-3xl font-bold text-[#2d473b] mt-0.5">٠</p>
+                </div>
+                <button type="button" onclick="copyFamilyLink()"
+                    class="flex items-center gap-1.5 bg-white hover:bg-[#4f7765] text-[#2d473b] hover:text-white border border-[#c8dcd1] px-3.5 py-2 rounded-xl text-xs font-bold shadow-2xs transition-all active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    <span>نسخ رابط العائلة</span>
+                </button>
+            </div>
 
-      const STORAGE_KEYS = {
-        IS_OWNER: 'is_owner',
-        OWNER_HIDDEN: 'owner_panel_hidden',
-        VISIT_COUNT: 'sadaqah_visit_count_v1',
-        VISIT_LOGS: 'sadaqah_visit_logs_v1',
-        TASBEEH_COUNT: 'sadaqah_tasbeeh_count_v1',
-        TASBEEH_DHIKR_IDX: 'sadaqah_tasbeeh_dhikr_v1',
-      };
+            <div class="flex-grow overflow-y-auto mb-4 pr-1">
+                <p class="text-xs font-bold text-[#1f2924] mb-2">سجل أوقات الزيارات:</p>
+                <ul id="owner-visits-list" class="space-y-2 text-xs text-[#5a6962]"></ul>
+            </div>
 
-      function safeGetStorage(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return null;
+            <div class="pt-3 border-t border-[#eef4f0] flex items-center justify-between gap-2">
+                <button type="button" onclick="clearVisitorLogs()" class="text-xs text-red-600 hover:text-red-700 px-3 py-2 rounded-xl hover:bg-red-50 transition-colors">
+                    مسح السجل
+                </button>
+                <button type="button" onclick="hideOwnerPanel()" class="bg-[#4f7765] hover:bg-[#668f7b] text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-xl transition-colors">
+                    إخفاء اللوحة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           Day/Night Theme Toggle with localStorage Persistence
+           ===================================================================== */
+        const THEME_KEY = 'sadaqah_hasan_theme';
+
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            document.documentElement.classList.toggle('dark-soft', isDark);
+            document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+            document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) {
+                metaTheme.setAttribute('content', isDark ? '#232927' : '#ffffff');
+            }
         }
-      }
 
-      function safeSetStorage(key, value) {
-        try {
-          window.localStorage.setItem(key, value);
-        } catch (e) {}
-      }
+        function toggleTheme() {
+            const nextMode = document.documentElement.classList.contains('dark-soft') ? 'light' : 'dark';
+            localStorage.setItem(THEME_KEY, nextMode);
+            applyTheme(nextMode);
+        }
 
-      function toArabicDigits(input) {
-        const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-        return String(input).replace(/\d/g, function (d) {
-          return arabicNums[Number(d)];
+        applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+
+        /* =====================================================================
+           PWA Manifest & Install Handling
+           ===================================================================== */
+        function isStandaloneMode() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function updateInstallButtonVisibility() {
+            const container = document.getElementById('install-container');
+            container.classList.toggle('hidden', isStandaloneMode());
+        }
+
+        (function setupEmbeddedManifest() {
+            const faceIcon192 = "https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_192,h_192,q_auto,f_png/145772";
+            const faceIcon512 = "https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_512,h_512,q_auto,f_png/145772";
+
+            const manifestData = {
+                name: "صدقة جارية - الحاج حسن مرسي عثمان",
+                short_name: "جدنا حسن",
+                description: "صدقة جارية على روح المغفور له بإذن الله الحاج حسن مرسي عثمان",
+                start_url: "./",
+                scope: "./",
+                display: "standalone",
+                background_color: "#ffffff",
+                theme_color: "#ffffff",
+                dir: "rtl",
+                lang: "ar",
+                icons: [
+                    {
+                        src: faceIcon192,
+                        sizes: "192x192",
+                        type: "image/png",
+                        purpose: "any"
+                    },
+                    {
+                        src: faceIcon512,
+                        sizes: "512x512",
+                        type: "image/png",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+
+            try {
+                const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = manifestUrl;
+                document.head.appendChild(link);
+            } catch (e) {
+                console.warn('Manifest injection skipped:', e);
+            }
+        })();
+
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            updateInstallButtonVisibility();
         });
-      }
 
-      function getCleanUrl() {
-        return window.location.origin + window.location.pathname;
-      }
-
-      // إعداد PWA Manifest ديناميكياً لملف HTML واحد
-      (function setupPwaManifest() {
-        const icon192 = 'https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_192,h_192,f_png,q_auto/145772';
-        const icon512 = 'https://res.cloudinary.com/sldbrcww/image/upload/c_thumb,g_face,w_512,h_512,f_png,q_auto/145772';
-        const manifestObj = {
-          name: 'صدقة جارية - جدنا حسن',
-          short_name: 'جدنا حسن',
-          description: 'صدقة جارية على روح المغفور له بإذن الله الحاج حسن مرسي عثمان',
-          start_url: getCleanUrl(),
-          display: 'standalone',
-          background_color: '#ffffff',
-          theme_color: '#ffffff',
-          dir: 'rtl',
-          lang: 'ar',
-          icons: [
-            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
-          ],
-        };
-        const manifestEl = document.getElementById('pwa-manifest');
-        if (manifestEl) {
-          const encoded = encodeURIComponent(JSON.stringify(manifestObj));
-          manifestEl.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encoded);
-        }
-      })();
-
-      // معالجة التثبيت كتطبيق (زر داخل الصفحة + التقاط beforeinstallprompt إن وُجد)
-      let deferredInstallPrompt = null;
-      const installWrapEl = document.getElementById('install-app-wrap');
-      const installBtnEl = document.getElementById('install-app-btn');
-      const installModalEl = document.getElementById('install-modal');
-      const closeInstallModalBtn = document.getElementById('close-install-modal-btn');
-      const installModalOkBtn = document.getElementById('install-modal-ok-btn');
-
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone && installWrapEl) {
-        installWrapEl.classList.add('hidden');
-      }
-
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-
-      function openInstallModal() {
-        if (installModalEl) installModalEl.classList.remove('hidden');
-      }
-
-      function closeInstallModal() {
-        if (installModalEl) installModalEl.classList.add('hidden');
-      }
-
-      if (installBtnEl) {
-        installBtnEl.addEventListener('click', function () {
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            deferredInstallPrompt.userChoice.then(function () {
-              deferredInstallPrompt = null;
-            }).catch(function () {});
-          } else {
-            openInstallModal();
-          }
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            updateInstallButtonVisibility();
+            showToast('تم تثبيت تطبيق «جدنا حسن» بنجاح');
         });
-      }
 
-      if (closeInstallModalBtn) closeInstallModalBtn.addEventListener('click', closeInstallModal);
-      if (installModalOkBtn) installModalOkBtn.addEventListener('click', closeInstallModal);
-      if (installModalEl) {
-        installModalEl.addEventListener('click', function (ev) {
-          if (ev.target === installModalEl) closeInstallModal();
-        });
-      }
-
-      // بديل الصورة التلقائي
-      const photoEl = document.getElementById('memorial-photo');
-      const fallbackEl = document.getElementById('photo-fallback');
-      if (photoEl && fallbackEl) {
-        photoEl.addEventListener('error', function () {
-          photoEl.classList.add('hidden');
-          fallbackEl.classList.remove('hidden');
-        });
-      }
-
-      // =====================================================================
-      // ٢. الأدعية النبوية الموثقة (٣٥ حديثاً صحيحاً أولاً ثم ٧ أحاديث حسنة = ٤٢)
-      // =====================================================================
-      const duas = [
-        // --- أولاً: الأحاديث الصحيحة ---
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَنٍ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَنٍ وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهُ فِي قَبْرِهِ، وَنَوِّرْ لَهُ فِيهِ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا، اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الإِيمَانِ، اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تُضِلَّنَا بَعْدَهُ.',
-          source: 'رواه الترمذي وابن ماجه · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنَّ جَدَّنَا حَسَنًا فِي ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهُ وَارْحَمْهُ إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ.',
-          source: 'رواه أبو داود وابن ماجه · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ عَبْدُكَ وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ، إِنْ كَانَ مُحْسِنًا فَزِدْ فِي حَسَنَاتِهِ، وَإِنْ كَانَ مُسِيئًا فَتَجَاوَزْ عَنْهُ.',
-          source: 'رواه الحاكم وصححه الذهبي',
-          grade: 'صحيح'
-        },
-        {
-          text: 'إِنَّ لِلَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلٌّ عِنْدَهُ بِأَجَلٍ مُسَمًّى، فَلْتَصْبِرْ وَلْتَحْتَسِبْ.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.',
-          source: 'رواه البخاري (سيد الاستغفار)',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَنٍ ذَنْبَهُ كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَنٍ مَا قَدَّمَ وَمَا أَخَّرَ، وَمَا أَسَرَّ وَمَا أَعْلَنَ، وَمَا أَسْرَفَ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنْهُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ لَا إِلَهَ إِلَّا أَنْتَ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لَنَا وَلِجَدِّنَا حَسَنٍ وَارْحَمْنَا وَاهْدِنَا وَارْزُقْنَا.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لَنَا وَلِجَدِّنَا حَسَنٍ.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي، وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، اللَّهُمَّ اغْفِرْ لِي جِدِّي وَهَزْلِي، وَخَطَئِي وَعَمْدِي، وَكُلُّ ذَلِكَ عِنْدِي.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ، وَالْجِنُّ وَالإِنْسُ يَمُوتُونَ.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ رَبَّنَا لَكَ الْحَمْدُ، مِلْءَ السَّمَاوَاتِ وَمِلْءَ الأَرْضِ، وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ، أَهْلَ الثَّنَاءِ وَالْمَجْدِ، لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي بَصَرِي نُورًا، وَفِي سَمْعِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ يَسَارِي نُورًا، وَفَوْقِي نُورًا، وَتَحْتِي نُورًا، وَأَمَامِي نُورًا، وَخَلْفِي نُورًا، وَعَظِّمْ لِي نُورًا.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ.',
-          source: 'متفق عليه',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ، وَأَعُوذُ بِكَ مِنْكَ، لَا أُحْصِي ثَنَاءً عَلَيْكَ، أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ رَبَّ جَبْرَائِيلَ وَمِيكَائِيلَ وَإِسْرَافِيلَ، فَاطِرَ السَّمَاوَاتِ وَالأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، أَنْتَ تَحْكُمُ بَيْنَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ، اهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ، إِنَّكَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُسْتَقِيمٍ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.',
-          source: 'رواه البخاري',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا وَعَذَابِ الْقَبْرِ.',
-          source: 'رواه البخاري',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ، وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ.',
-          source: 'رواه مسلم',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ حَبِّبْ إِلَيْنَا الإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا، وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ، وَاجْعَلْنَا مِنَ الرَّاشِدِينَ، اللَّهُمَّ تَوَفَّنَا مُسْلِمِينَ وَأَحْيِنَا مُسْلِمِينَ وَأَلْحِقْنَا بِالصَّالِحِينَ غَيْرَ خَزَايَا وَلَا مَفْتُونِينَ.',
-          source: 'رواه أحمد والبخاري في الأدب المفرد · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ.',
-          source: 'رواه ابن ماجه وأحمد · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ بِعِلْمِكَ الْغَيْبَ وَقُدْرَتِكَ عَلَى الْخَلْقِ أَحْيِنِي مَا عَلِمْتَ الْحَيَاةَ خَيْرًا لِي، وَتَوَفَّنِي إِذَا عَلِمْتَ الْوَفَاةَ خَيْرًا لِي، وَأَسْأَلُكَ خَشْيَتَكَ فِي الْغَيْبِ وَالشَّهَادَةِ، وَأَسْأَلُكَ نَعِيمًا لَا يَنْفَدُ، وَقُرَّةَ عَيْنٍ لَا تَنْقَطِعُ، وَبَرْدَ الْعَيْشِ بَعْدَ الْمَوْتِ، وَلَذَّةَ النَّظَرِ إِلَى وَجْهِكَ، وَالشَّوْقَ إِلَى لِقَائِكَ.',
-          source: 'رواه النسائي وأحمد · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.',
-          source: 'رواه أبو داود · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.',
-          source: 'رواه الترمذي · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
-          source: 'رواه ابن ماجه · صححه الألباني',
-          grade: 'صحيح'
-        },
-        {
-          text: 'سَلُوا اللَّهَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ؛ فَإِنَّكُمْ إِنْ أُعْطِيتُمُ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ فَقَدْ أَفْلَحْتُمْ.',
-          source: 'رواه البخاري في الأدب المفرد · بسند صحيح',
-          grade: 'صحيح'
-        },
-
-        // --- ثانياً: الأحاديث الحسنة ---
-        {
-          text: 'اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَعَافِنِي، وَاهْدِنِي، وَارْزُقْنِي.',
-          source: 'رواه أبو داود والترمذي وابن ماجه · حسنه الألباني',
-          grade: 'حسن'
-        },
-        {
-          text: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ.',
-          source: 'رواه الترمذي · حديث حسن',
-          grade: 'حسن'
-        },
-        {
-          text: 'اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا تَحُولُ بِهِ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ، وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ، وَمِنَ الْيَقِينِ مَا تُهَوِّنُ بِهِ عَلَيْنَا مَصَائِبَ الدُّنْيَا، وَلَا تَجْعَلْ مُصِيبَتَنَا فِي دِينِنَا، وَلَا تَجْعَلِ الدُّنْيَا أَكْبَرَ هَمِّنَا، وَلَا مَبْلَغَ عِلْمِنَا.',
-          source: 'رواه الترمذي · حديث حسن غريب',
-          grade: 'حسن'
-        },
-        {
-          text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.',
-          source: 'رواه أبو داود · حسنه الألباني',
-          grade: 'حسن'
-        },
-        {
-          text: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ.',
-          source: 'رواه أبو داود والترمذي',
-          grade: 'حسن'
-        },
-        {
-          text: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ.',
-          source: 'رواه أحمد والترمذي',
-          grade: 'حسن'
-        },
-        {
-          text: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، اللَّهُمَّ اكْفِنَا هَمَّنَا وَاغْفِرْ لَنَا وَلِجَدِّنَا حَسَنٍ ذُنُوبَنَا.',
-          source: 'من حديث: تُكفى همّك ويُغفر لك ذنبك · رواه الترمذي وحسنه الألباني',
-          grade: 'حسن'
-        }
-      ];
-
-      let currentDuaIndex = 0;
-
-      const duaCardEl = document.getElementById('dua-card');
-      const duaTextEl = document.getElementById('dua-text');
-      const duaCounterEl = document.getElementById('dua-counter');
-      const duaGradeBadgeEl = document.getElementById('dua-grade-badge');
-      const duaSourceBadgeEl = document.getElementById('dua-source-badge');
-      const prevDuaBtn = document.getElementById('prev-dua-btn');
-      const nextDuaBtn = document.getElementById('next-dua-btn');
-
-      function renderDua(animate) {
-        if (!duaTextEl || !duaCounterEl) return;
-        const item = duas[currentDuaIndex];
-        if (animate) {
-          duaTextEl.classList.remove('dua-animate');
-          void duaTextEl.offsetWidth;
-          duaTextEl.classList.add('dua-animate');
-        }
-        duaTextEl.textContent = item.text;
-        duaCounterEl.textContent = toArabicDigits(currentDuaIndex + 1) + ' / ' + toArabicDigits(duas.length);
-        if (duaGradeBadgeEl) {
-          duaGradeBadgeEl.textContent = item.grade;
-          duaGradeBadgeEl.className = item.grade === 'صحيح'
-            ? 'inline-flex items-center font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/70 px-3 py-1 rounded-full'
-            : 'inline-flex items-center font-medium text-amber-800 bg-amber-50/80 border border-amber-200/70 px-3 py-1 rounded-full';
-        }
-        if (duaSourceBadgeEl) {
-          duaSourceBadgeEl.textContent = item.source;
-        }
-      }
-
-      function nextDua() {
-        currentDuaIndex = (currentDuaIndex + 1) % duas.length;
-        renderDua(true);
-      }
-
-      function prevDua() {
-        currentDuaIndex = (currentDuaIndex - 1 + duas.length) % duas.length;
-        renderDua(true);
-      }
-
-      renderDua(false);
-
-      if (duaCardEl) {
-        duaCardEl.addEventListener('click', nextDua);
-        duaCardEl.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            nextDua();
-          }
-        });
-      }
-
-      if (prevDuaBtn) {
-        prevDuaBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          prevDua();
-        });
-      }
-
-      if (nextDuaBtn) {
-        nextDuaBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          nextDua();
-        });
-      }
-
-      // إشعار Toast منبثق
-      let toastTimer = null;
-      const toastEl = document.getElementById('toast');
-      function showToast(message) {
-        if (!toastEl) return;
-        toastEl.textContent = message;
-        toastEl.classList.remove('hidden', 'toast-visible');
-        void toastEl.offsetWidth;
-        toastEl.classList.add('toast-visible');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.add('hidden');
-        }, 2600);
-      }
-
-      function copyTextToClipboard(text, successMsg) {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(successMsg);
-          }).catch(function () {
-            fallbackCopy(text, successMsg);
-          });
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      }
-
-      function fallbackCopy(text, successMsg) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg);
-        } catch (e) {
-          showToast('تعذر النسخ، يرجى المحاولة يدوياً');
-        }
-        document.body.removeChild(textarea);
-      }
-
-
-
-      // =====================================================================
-      // ٣. المسبحة الإلكترونية للاستغفار عن جدنا حسن
-      // =====================================================================
-      const dhikrList = [
-        'اللهم اغفر لجدنا حسن',
-        'اللهم ارحم جدنا حسن وعافِه واعفُ عنه',
-        'سبحان الله وبحمده، سبحان الله العظيم',
-        'لا إله إلا الله وحده لا شريك له',
-        'اللهم صلِّ وسلم على نبينا محمد',
-      ];
-
-      let tasbeehCount = parseInt(safeGetStorage(STORAGE_KEYS.TASBEEH_COUNT) || '0', 10);
-      if (isNaN(tasbeehCount) || tasbeehCount < 0) tasbeehCount = 0;
-
-      let activeDhikrIdx = parseInt(safeGetStorage(STORAGE_KEYS.TASBEEH_DHIKR_IDX) || '0', 10);
-      if (isNaN(activeDhikrIdx) || activeDhikrIdx < 0 || activeDhikrIdx >= dhikrList.length) activeDhikrIdx = 0;
-
-      const dhikrPillsEl = document.getElementById('dhikr-pills');
-      const tasbeehTapBtn = document.getElementById('tasbeeh-tap-btn');
-      const tasbeehCountEl = document.getElementById('tasbeeh-count');
-      const activeDhikrLabelEl = document.getElementById('active-dhikr-label');
-      const tasbeehCycleHintEl = document.getElementById('tasbeeh-cycle-hint');
-      const tasbeehResetBtn = document.getElementById('tasbeeh-reset-btn');
-
-      function renderDhikrPills() {
-        if (!dhikrPillsEl) return;
-        dhikrPillsEl.innerHTML = '';
-        dhikrList.forEach(function (item, idx) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = item;
-          const isActive = idx === activeDhikrIdx;
-          btn.className = isActive
-            ? 'text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full bg-amber-800 text-white border border-amber-800 transition-colors'
-            : 'text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200 hover:border-amber-700/40 transition-colors';
-          btn.addEventListener('click', function () {
-            activeDhikrIdx = idx;
-            safeSetStorage(STORAGE_KEYS.TASBEEH_DHIKR_IDX, String(activeDhikrIdx));
-            renderDhikrPills();
-            renderTasbeeh();
-          });
-          dhikrPillsEl.appendChild(btn);
-        });
-      }
-
-      function renderTasbeeh() {
-        if (tasbeehCountEl) tasbeehCountEl.textContent = toArabicDigits(tasbeehCount);
-        if (activeDhikrLabelEl) activeDhikrLabelEl.textContent = dhikrList[activeDhikrIdx];
-        if (tasbeehCycleHintEl) {
-          const cyclePos = tasbeehCount === 0 ? 0 : ((tasbeehCount - 1) % 33) + 1;
-          tasbeehCycleHintEl.textContent = 'الدورة الحالية: ' + toArabicDigits(cyclePos) + ' / ٣٣';
-        }
-      }
-
-      renderDhikrPills();
-      renderTasbeeh();
-
-      if (tasbeehTapBtn) {
-        tasbeehTapBtn.addEventListener('click', function () {
-          tasbeehCount += 1;
-          safeSetStorage(STORAGE_KEYS.TASBEEH_COUNT, String(tasbeehCount));
-          renderTasbeeh();
-
-          tasbeehTapBtn.classList.remove('tasbeeh-tap');
-          void tasbeehTapBtn.offsetWidth;
-          tasbeehTapBtn.classList.add('tasbeeh-tap');
-
-          if (navigator.vibrate) {
-            try { navigator.vibrate(15); } catch (e) {}
-          }
-
-          if (tasbeehCount % 100 === 0) {
-            showToast('تقبّل الله — أتممت ' + toArabicDigits(tasbeehCount) + ' تسبيحة');
-          } else if (tasbeehCount % 33 === 0) {
-            showToast('تقبّل الله — أتممت ٣٣ تسبيحة');
-          }
-        });
-      }
-
-      if (tasbeehResetBtn) {
-        tasbeehResetBtn.addEventListener('click', function () {
-          tasbeehCount = 0;
-          safeSetStorage(STORAGE_KEYS.TASBEEH_COUNT, '0');
-          renderTasbeeh();
-          showToast('تم تصفير عداد المسبحة');
-        });
-      }
-
-      // =====================================================================
-      // ٤. لوحة الإحصائيات السرية الخاصة بصاحبة الصفحة فقط
-      // =====================================================================
-      const ownerPanelEl = document.getElementById('owner-panel');
-      const ownerDotBtn = document.getElementById('owner-dot-btn');
-      const hideOwnerPanelBtn = document.getElementById('hide-owner-panel-btn');
-      const copyFamilyLinkBtn = document.getElementById('copy-family-link-btn');
-      const visitorTotalCountEl = document.getElementById('visitor-total-count');
-      const visitorLogsListEl = document.getElementById('visitor-logs-list');
-      const headerTriggerEl = document.getElementById('memorial-header-trigger');
-
-      function formatVisitTimeArabic(isoString) {
-        const d = new Date(isoString);
-        if (isNaN(d.getTime())) return '';
-
-        const now = new Date();
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        const visitDayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-        const diffDays = Math.round((todayStart - visitDayStart) / 86400000);
-
-        let dayLabel = '';
-        if (diffDays === 0) {
-          dayLabel = 'اليوم';
-        } else if (diffDays === 1) {
-          dayLabel = 'أمس';
-        } else {
-          const months = [
-            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-          ];
-          dayLabel = toArabicDigits(d.getDate()) + ' ' + months[d.getMonth()];
+        async function handleInstallClick() {
+            if (isStandaloneMode()) {
+                updateInstallButtonVisibility();
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+            } else {
+                document.getElementById('install-modal').classList.remove('hidden');
+            }
         }
 
-        let hours = d.getHours();
-        const minutes = d.getMinutes();
-        const period = hours >= 12 ? 'م' : 'ص';
-        hours = hours % 12;
-        if (hours === 0) hours = 12;
-        const minStr = minutes < 10 ? '0' + minutes : String(minutes);
-
-        return dayLabel + ' · ' + toArabicDigits(hours) + ':' + toArabicDigits(minStr) + ' ' + period;
-      }
-
-      function getLocalStats() {
-        const countRaw = parseInt(safeGetStorage(STORAGE_KEYS.VISIT_COUNT) || '0', 10);
-        let logs = [];
-        try {
-          logs = JSON.parse(safeGetStorage(STORAGE_KEYS.VISIT_LOGS) || '[]');
-          if (!Array.isArray(logs)) logs = [];
-        } catch (e) {
-          logs = [];
+        function closeInstallModal() {
+            document.getElementById('install-modal').classList.add('hidden');
         }
-        return {
-          count: isNaN(countRaw) ? 0 : countRaw,
-          logs: logs,
-        };
-      }
 
-      function recordExternalVisitor() {
-        if (FIREBASE_ENABLED && FIREBASE_CONFIG && FIREBASE_CONFIG.projectId) {
-          // مكان ربط Firestore مستقبلاً
+        function handleImageError(imgElement) {
+            imgElement.classList.add('hidden');
+            const fallback = document.getElementById('photo-fallback');
+            if (fallback) {
+                fallback.classList.remove('hidden');
+                fallback.classList.add('flex');
+            }
         }
-        const stats = getLocalStats();
-        const nextCount = stats.count + 1;
-        const updatedLogs = [new Date().toISOString()].concat(stats.logs).slice(0, 20);
-        safeSetStorage(STORAGE_KEYS.VISIT_COUNT, String(nextCount));
-        safeSetStorage(STORAGE_KEYS.VISIT_LOGS, JSON.stringify(updatedLogs));
-      }
 
-      function renderOwnerStats() {
-        const stats = getLocalStats();
-        if (visitorTotalCountEl) {
-          visitorTotalCountEl.textContent = toArabicDigits(stats.count);
+        updateInstallButtonVisibility();
+
+        /* =====================================================================
+           Arabic Numerals & Toast Helper
+           ===================================================================== */
+        function toArabicNumbers(num) {
+            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/\d/g, d => arabicDigits[d]);
         }
-        if (visitorLogsListEl) {
-          visitorLogsListEl.innerHTML = '';
-          if (stats.logs.length === 0) {
-            const emptyLi = document.createElement('li');
-            emptyLi.className = 'text-stone-400 text-xs py-2';
-            emptyLi.textContent = 'لا توجد زيارات خارجية مسجلة حتى الآن.';
-            visitorLogsListEl.appendChild(emptyLi);
-          } else {
-            stats.logs.forEach(function (iso) {
-              const li = document.createElement('li');
-              li.className = 'flex items-center justify-between py-1.5 border-b border-stone-100 last:border-b-0';
-              const labelSpan = document.createElement('span');
-              labelSpan.textContent = 'زيارة خارجية';
-              labelSpan.className = 'text-stone-500 text-xs';
-              const timeSpan = document.createElement('span');
-              timeSpan.textContent = formatVisitTimeArabic(iso);
-              timeSpan.className = 'font-medium text-stone-700';
-              li.appendChild(labelSpan);
-              li.appendChild(timeSpan);
-              visitorLogsListEl.appendChild(li);
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        /* =====================================================================
+           Bottom Navigation Section Switcher
+           ===================================================================== */
+        function switchMainSection(sectionKey) {
+            const sections = {
+                home: document.getElementById('page-home'),
+                'muslim-dead': document.getElementById('page-muslim-dead'),
+                adhkar: document.getElementById('page-adhkar')
+            };
+
+            const navButtons = {
+                home: document.getElementById('nav-home'),
+                'muslim-dead': document.getElementById('nav-muslim-dead'),
+                adhkar: document.getElementById('nav-adhkar')
+            };
+
+            Object.keys(sections).forEach(key => {
+                if (key === sectionKey) {
+                    sections[key].classList.remove('hidden');
+                    sections[key].classList.remove('dua-animate');
+                    void sections[key].offsetWidth;
+                    sections[key].classList.add('dua-animate');
+                    navButtons[key].className = "flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#2d473b] bg-[#eef4f0] font-bold transition-all";
+                } else {
+                    sections[key].classList.add('hidden');
+                    navButtons[key].className = "flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#5a6962] hover:text-[#4f7765] font-medium transition-all";
+                }
             });
-          }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-      }
 
-      function showOwnerPanel() {
-        safeSetStorage(STORAGE_KEYS.OWNER_HIDDEN, 'false');
-        renderOwnerStats();
-        if (ownerPanelEl) ownerPanelEl.classList.remove('hidden');
-        if (ownerDotBtn) ownerDotBtn.classList.add('hidden');
-      }
+        /* =====================================================================
+           3-Tab Supplications for «جدنا حسن» (10 each) with Seamless Progression
+           ===================================================================== */
+        const categoryOrder = ['bukhari', 'muslim', 'other'];
 
-      function hideOwnerPanel() {
-        safeSetStorage(STORAGE_KEYS.OWNER_HIDDEN, 'true');
-        if (ownerPanelEl) ownerPanelEl.classList.add('hidden');
-        if (ownerDotBtn) ownerDotBtn.classList.remove('hidden');
-      }
+        const duasByCategory = {
+            bukhari: [
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ أَنْتَ رَبُّنَا لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنَا وَنَحْنُ عِبَادُكَ، نَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيْنَا وَنَبُوءُ بِذُنُوبِنَا، فَاغْفِرْ لَنَا وَلِجَدِّنَا حَسَن، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "رَبَّنَا آتِ جَدَّنَا حَسَناً فِي الآخِرَةِ حَسَنَةً، وَقِهِ عَذَابَ النَّارِ، وَاجْمَعْنَا بِهِ فِي جَنَّاتِ النَّعِيمِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ إِنَّ جَدَّنَا حَسَناً ظَلَمَ نَفْسَهُ ظُلْماً كَثِيراً، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لَهُ مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْهُ إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن خَطِيئَتَهُ وَجَهْلَهُ، وَإِسْرَافَهُ فِي أَمْرِهِ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنْهُ، اللَّهُمَّ اغْفِرْ لَهُ جِدَّهُ وَهَزْلَهُ، وَخَطَأَهُ وَعَمْدَهُ، وَكُلُّ ذَلِكَ عِنْدَهُ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ لَكَ أَسْلَمَ جَدُّنَا حَسَن، وَبِكَ آمَنَ، وَعَلَيْكَ تَوَكَّلَ، وَإِلَيْكَ أَنَابَ، فَاغْفِرْ لَهُ وَارْحَمْهُ بِعِزَّتِكَ الَّتِي لَا إِلَهَ إِلَّا أَنْتَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ لِجَدِّنَا حَسَن مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ، اللَّهُمَّ ارْحَمْ جَدَّنَا حَسَناً وَآنِسْ وَحْشَتَهُ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، اغْفِرْ لِجَدِّنَا حَسَن وَتَجَاوَزْ عَنْ سَيِّئَاتِهِ وَارْفَعْ مَقَامَهُ فِي الْجَنَّةِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ إِنَّ جَدَّنَا حَسَناً كَانَ يَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ، فَحَرِّمْ جَسَدَهُ عَلَى النَّارِ وَأَدْخِلْهُ الْجَنَّةَ بِغَيْرِ حِسَابٍ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح البخاري",
+                    text: "اللَّهُمَّ حَاسِبْ جَدَّنَا حَسَناً حِسَاباً يَسِيراً، وَاجْعَلْ كِتَابَهُ فِي عِلِّيِّينَ، وَأَظِلَّهُ تَحْتَ ظِلِّ عَرْشِكَ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّكَ."
+                }
+            ],
+            muslim: [
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَاراً خَيْراً مِنْ دَارِهِ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن، وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهُ فِي قَبْرِهِ وَنَوِّرْ لَهُ فِيهِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن مَا قَدَّمَ وَمَا أَخَّرَ، وَمَا أَسَرَّ وَمَا أَعْلَنَ، وَمَا أَسْرَفَ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنْهُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَهَ إِلَّا أَنْتَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن ذَنْبَهُ كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ لِجَدِّنَا حَسَن الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى، وَالْفَوْزَ بِالْجَنَّةِ وَالنَّجَاةَ مِنَ النَّارِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ لِجَدِّنَا حَسَن مِنْ جَهْدِ الْبَلَاءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الأَعْدَاءِ، وَنَسْأَلُكَ لَهُ الرَّحْمَةَ وَالرِّضْوَانَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ اجْعَلْ لِجَدِّنَا حَسَن فِي قَبْرِهِ نُوراً، وَعَنْ يَمِينِهِ نُوراً، وَعَنْ شِمَالِهِ نُوراً، وَمِنْ فَوْقِهِ نُوراً، وَمِنْ تَحْتِهِ نُوراً، وَأَعْظِمْ لَهُ نُوراً يَوْمَ يَلْقَاكَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ آتِ نَفْسَ جَدِّنَا حَسَن تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ إِنَّا نَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ، وَبِكَ مِنْكَ لِجَدِّنَا حَسَن، لَا نُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح مسلم",
+                    text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ وَرَبَّ الأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، اغْفِرْ لِجَدِّنَا حَسَن وَأَدْخِلْهُ الْجَنَّةَ بِرَحْمَتِكَ."
+                }
+            ],
+            other: [
+                {
+                    grade: "صحيح",
+                    source: "صحيح أبي داود والترمذي",
+                    text: "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا، اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَ جَدِّنَا حَسَن وَلَا تُضِلَّنَا بَعْدَهُ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح أبي داود",
+                    text: "اللَّهُمَّ إِنَّ جَدَّنَا حَسَناً فِي ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهُ وَارْحَمْهُ إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح أبي داود",
+                    text: "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن، اللَّهُمَّ ثَبِّتْهُ عِنْدَ السُّؤَالِ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح ابن ماجه",
+                    text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ لِجَدِّنَا حَسَن مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْنَا مِنْهُ وَمَا لَمْ نَعْلَمْ، وَنَعُوذُ بِكَ لَهُ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْنَا مِنْهُ وَمَا لَمْ نَعْلَمْ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح ابن ماجه",
+                    text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ لِجَدِّنَا حَسَن الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَنَعُوذُ بِكَ لَهُ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح النسائي",
+                    text: "اللَّهُمَّ بِعِلْمِكَ الْغَيْبَ وَقُدْرَتِكَ عَلَى الْخَلْقِ، تَوَفَّيْتَ جَدَّنَا حَسَناً وَأَنْتَ أَرْحَمُ بِهِ مِنَّا، فَأَسْأَلُكَ لَهُ بَرْدَ الْعَيْشِ بَعْدَ الْمَوْتِ، وَلَذَّةَ النَّظَرِ إِلَى وَجْهِكَ، وَالشَّوْقَ إِلَى لِقَائِكَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح أبي داود والنسائي",
+                    text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدُ لَا إِلَهَ إِلَّا أَنْتَ الْحَنَّانُ الْمَنَّانُ، بَدِيعُ السَّمَاوَاتِ وَالأَرْضِ، يَا ذَا الْجَلَالِ وَالإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ، أَنْ تَرْحَمَ جَدَّنَا حَسَناً وَتُدْخِلَهُ الْجَنَّةَ."
+                },
+                {
+                    grade: "صحيح",
+                    source: "صحيح الأدب المفرد",
+                    text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ لِجَدِّنَا حَسَن رَحْمَةً مِنْ عِنْدِكَ تَهْدِي بِهَا رُوحَهُ، وَتُصْلِحُ بِهَا شَأْنَهُ، وَتُبَيِّضُ بِهَا وَجْهَهُ يَوْمَ الْقِيَامَةِ."
+                },
+                {
+                    grade: "حسن",
+                    source: "رواه الترمذي وحسنه",
+                    text: "اللَّهُمَّ لَا تَدَعْ لِجَدِّنَا حَسَن ذَنْباً إِلَّا غَفَرْتَهُ، وَلَا هَمّاً إِلَّا فَرَّجْتَهُ، وَلَا دَيْناً إِلَّا قَضَيْتَهُ، وَلَا حَاجَةً مِنْ حَوَائِجِ الآخِرَةِ هِيَ لَكَ رِضاً وَلَهُ فِيهَا صَلَاحٌ إِلَّا قَضَيْتَهَا يَا أَرْحَمَ الرَّاحِمِينَ."
+                },
+                {
+                    grade: "حسن",
+                    source: "رواه الترمذي وحسنه",
+                    text: "اللَّهُمَّ إِنَّا نَسْأَلُكَ لِجَدِّنَا حَسَن مُوجِبَاتِ رَحْمَتِكَ، وَعَزَائِمَ مَغْفِرَتِكَ، وَالْغَنِيمَةَ مِنْ كُلِّ بِرٍّ، وَالسَّلَامَةَ مِنْ كُلِّ إِثْمٍ، وَالْفَوْزَ بِالْجَنَّةِ وَالنَّجَاةَ مِنَ النَّارِ."
+                }
+            ]
+        };
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const hasOwnerParam = urlParams.get('owner') === '1';
+        let currentCategory = 'bukhari';
+        let currentDuaIndex = 0;
 
-      if (hasOwnerParam) {
-        safeSetStorage(STORAGE_KEYS.IS_OWNER, 'true');
-        safeSetStorage(STORAGE_KEYS.OWNER_HIDDEN, 'false');
+        function updateCategoryTabsUI() {
+            categoryOrder.forEach(cat => {
+                const btn = document.getElementById(`tab-${cat}`);
+                if (!btn) return;
+                if (cat === currentCategory) {
+                    btn.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-white text-[#2d473b] shadow-2xs";
+                } else {
+                    btn.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#5a6962] hover:text-[#1f2924]";
+                }
+            });
+        }
+
+        function selectDuaCategory(category, startIndex = 0) {
+            currentCategory = category;
+            currentDuaIndex = startIndex;
+            updateCategoryTabsUI();
+            renderDua(currentDuaIndex, true);
+        }
+
+        function renderDua(index, animate = true) {
+            const list = duasByCategory[currentCategory];
+            const dua = list[index];
+            document.getElementById('dua-counter').textContent = `${toArabicNumbers(index + 1)} / ${toArabicNumbers(list.length)}`;
+            document.getElementById('dua-grade').textContent = dua.grade;
+            document.getElementById('dua-source').textContent = dua.source;
+            document.getElementById('dua-text').textContent = dua.text;
+            document.getElementById('dua-progress').style.width = `${((index + 1) / list.length) * 100}%`;
+
+            const wrapperEl = document.getElementById('dua-text-wrapper');
+            if (animate) {
+                wrapperEl.classList.remove('dua-animate');
+                void wrapperEl.offsetWidth;
+                wrapperEl.classList.add('dua-animate');
+            }
+        }
+
+        function nextDua() {
+            const list = duasByCategory[currentCategory];
+            if (currentDuaIndex < list.length - 1) {
+                currentDuaIndex += 1;
+                renderDua(currentDuaIndex, true);
+            } else {
+                const nextCatIdx = (categoryOrder.indexOf(currentCategory) + 1) % categoryOrder.length;
+                selectDuaCategory(categoryOrder[nextCatIdx], 0);
+            }
+        }
+
+        function prevDua() {
+            if (currentDuaIndex > 0) {
+                currentDuaIndex -= 1;
+                renderDua(currentDuaIndex, true);
+            } else {
+                const prevCatIdx = (categoryOrder.indexOf(currentCategory) - 1 + categoryOrder.length) % categoryOrder.length;
+                const prevCatKey = categoryOrder[prevCatIdx];
+                selectDuaCategory(prevCatKey, duasByCategory[prevCatKey].length - 1);
+            }
+        }
+
+        document.getElementById('dua-card').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextDua();
+            } else if (e.key === 'ArrowLeft') {
+                nextDua();
+            } else if (e.key === 'ArrowRight') {
+                prevDua();
+            }
+        });
+
+        updateCategoryTabsUI();
+        renderDua(0, false);
+
+        /* =====================================================================
+           Grandfather Tasbih (3 Supplications for «جدنا حسن»)
+           ===================================================================== */
+        const HASAN_TASBIH_COUNTS_KEY = 'sadaqah_hasan_tasbih_counts';
+        const HASAN_TASBIH_IDX_KEY = 'sadaqah_hasan_tasbih_idx';
+        const RING_CIRCUMFERENCE = 289.02;
+
+        const hasanTasbihDuas = [
+            "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن وَارْحَمْهُ رَحْمَةً وَاسِعَةً",
+            "اللَّهُمَّ نَوِّرْ قَبْرَ جَدِّنَا حَسَن وَآنِسْ وَحْشَتَهُ",
+            "اللَّهُمَّ اجْمَعْنَا بِجَدِّنَا حَسَن فِي الْفِرْدَوْسِ الْأَعْلَى"
+        ];
+
+        let hasanTasbihCounts = [0, 0, 0];
         try {
-          window.history.replaceState({}, document.title, getCleanUrl());
+            const parsed = JSON.parse(localStorage.getItem(HASAN_TASBIH_COUNTS_KEY));
+            if (Array.isArray(parsed) && parsed.length === 3) {
+                hasanTasbihCounts = parsed.map(n => parseInt(n, 10) || 0);
+            }
         } catch (e) {}
-      }
 
-      const isOwner = safeGetStorage(STORAGE_KEYS.IS_OWNER) === 'true';
-
-      if (isOwner) {
-        const isHidden = safeGetStorage(STORAGE_KEYS.OWNER_HIDDEN) === 'true';
-        if (isHidden && !hasOwnerParam) {
-          hideOwnerPanel();
-        } else {
-          showOwnerPanel();
+        let selectedHasanTasbihIdx = parseInt(localStorage.getItem(HASAN_TASBIH_IDX_KEY) || '0', 10);
+        if (isNaN(selectedHasanTasbihIdx) || selectedHasanTasbihIdx < 0 || selectedHasanTasbihIdx > 2) {
+            selectedHasanTasbihIdx = 0;
         }
-      } else {
-        recordExternalVisitor();
-      }
 
-      let tapCount = 0;
-      let tapTimer = null;
-      if (headerTriggerEl) {
-        headerTriggerEl.addEventListener('click', function () {
-          tapCount += 1;
-          if (tapTimer) clearTimeout(tapTimer);
-          if (tapCount >= 3) {
-            tapCount = 0;
-            safeSetStorage(STORAGE_KEYS.IS_OWNER, 'true');
-            showOwnerPanel();
-            showToast('تم تفعيل لوحة صاحبة الصفحة');
-          } else {
-            tapTimer = setTimeout(function () {
-              tapCount = 0;
-            }, 1200);
-          }
+        function selectHasanTasbihDua(idx) {
+            selectedHasanTasbihIdx = idx;
+            localStorage.setItem(HASAN_TASBIH_IDX_KEY, String(idx));
+            updateHasanTasbihUI();
+        }
+
+        function updateHasanTasbihUI() {
+            const count = hasanTasbihCounts[selectedHasanTasbihIdx] || 0;
+            document.getElementById('active-hasan-tasbih-title').textContent = hasanTasbihDuas[selectedHasanTasbihIdx];
+            document.getElementById('hasan-tasbih-total').textContent = toArabicNumbers(count);
+
+            const cycle = count === 0 ? 0 : (count % 33 === 0 ? 33 : count % 33);
+            document.getElementById('hasan-tasbih-cycle').textContent = `الدورة: ${toArabicNumbers(cycle)} / ٣٣`;
+            document.getElementById('hasan-tasbih-ring').style.strokeDashoffset = RING_CIRCUMFERENCE - (cycle / 33) * RING_CIRCUMFERENCE;
+
+            const opts = document.querySelectorAll('.hasan-tasbih-option');
+            opts.forEach((btn, i) => {
+                const badge = btn.querySelector('.hasan-tasbih-badge');
+                if (badge) badge.textContent = toArabicNumbers(hasanTasbihCounts[i] || 0);
+                if (i === selectedHasanTasbihIdx) {
+                    btn.className = "hasan-tasbih-option w-full text-right font-quran text-lg sm:text-xl px-4 py-3 rounded-2xl border transition-all duration-200 flex items-center justify-between bg-white border-[#4f7765] text-[#2d473b] shadow-2xs";
+                    if (badge) badge.className = "hasan-tasbih-badge text-xs font-tajawal font-bold bg-[#eef4f0] text-[#4f7765] px-2.5 py-0.5 rounded-full border border-[#c8dcd1]";
+                } else {
+                    btn.className = "hasan-tasbih-option w-full text-right font-quran text-lg sm:text-xl px-4 py-3 rounded-2xl border transition-all duration-200 flex items-center justify-between bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]";
+                    if (badge) badge.className = "hasan-tasbih-badge text-xs font-tajawal font-medium bg-[#eef4f0] text-[#5a6962] px-2.5 py-0.5 rounded-full";
+                }
+            });
+        }
+
+        function incrementHasanTasbih() {
+            hasanTasbihCounts[selectedHasanTasbihIdx] = (hasanTasbihCounts[selectedHasanTasbihIdx] || 0) + 1;
+            const count = hasanTasbihCounts[selectedHasanTasbihIdx];
+            localStorage.setItem(HASAN_TASBIH_COUNTS_KEY, JSON.stringify(hasanTasbihCounts));
+            updateHasanTasbihUI();
+
+            if (navigator.vibrate) navigator.vibrate(25);
+
+            if (count % 100 === 0) {
+                if (navigator.vibrate) navigator.vibrate([40, 50, 40]);
+                showToast(`آمين يا رب! أتممت ${toArabicNumbers(count)} دعاءً لجدنا حسن`);
+            } else if (count % 33 === 0) {
+                if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+                showToast(`تقبل الله دعاءك! أتممت ٣٣ مرة (المجموع: ${toArabicNumbers(count)})`);
+            }
+        }
+
+        function resetHasanTasbih() {
+            hasanTasbihCounts[selectedHasanTasbihIdx] = 0;
+            localStorage.setItem(HASAN_TASBIH_COUNTS_KEY, JSON.stringify(hasanTasbihCounts));
+            updateHasanTasbihUI();
+            showToast('تم تصفير عداد الدعاء');
+        }
+
+        updateHasanTasbihUI();
+
+        /* =====================================================================
+           10 Supplications for All Muslim Deceased
+           ===================================================================== */
+        const muslimDeadDuas = [
+            "اللَّهُمَّ اغْفِرْ لِمَوْتَى الْمُسْلِمِينَ وَالْمُسْلِمَاتِ، وَارْحَمْهُمْ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ.",
+            "اللَّهُمَّ آنِسْ وَحْشَةَ مَوْتَى الْمُسْلِمِينَ فِي قُبُورِهِمْ، وَاجْعَلْ قُبُورَهُمْ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.",
+            "اللَّهُمَّ اجْعَلْ قُبُورَ مَوْتَى الْمُسْلِمِينَ نُوراً وَضِيَاءً، وَوَسِّعْ لَهُمْ فِيهَا مَدَّ أَبْصَارِهِمْ.",
+            "اللَّهُمَّ اكْتُبْ مَوْتَى الْمُسْلِمِينَ عِنْدَكَ مِنَ السُّعَدَاءِ الْعَتَقَاءِ مِنَ النَّارِ.",
+            "اللَّهُمَّ يَمِّنْ كِتَابَهُمْ، وَيَسِّرْ حِسَابَهُمْ، وَثَقِّلْ بِالْحَسَنَاتِ مَوَازِينَهُمْ.",
+            "اللَّهُمَّ ثَبِّتْ مَوْتَى الْمُسْلِمِينَ عِنْدَ سُؤَالِ الْمَلَكَيْنِ، وَارْزُقْهُمُ الْجَوَابَ الصَّوَابَ.",
+            "اللَّهُمَّ أَبْدِلْ مَوْتَى الْمُسْلِمِينَ دَاراً خَيْراً مِنْ دَارِهِمْ، وَأَهْلاً خَيْراً مِنْ أَهْلِهِمْ.",
+            "اللَّهُمَّ اغْسِلْ مَوْتَى الْمُسْلِمِينَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِمْ مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الأَبْيَضُ مِنَ الدَّنَسِ.",
+            "اللَّهُمَّ اعْفُ عَنْ مَوْتَى الْمُسْلِمِينَ وَتَجَاوَزْ عَنْ سَيِّئَاتِهِمْ بِفَضْلِكَ وَكَرَمِكَ يَا أَكْرَمَ الأَكْرَمِينَ.",
+            "اللَّهُمَّ أَدْخِلْ مَوْتَى الْمُسْلِمِينَ الْجَنَّةَ مِنْ غَيْرِ حِسَابٍ وَلَا سَابِقَةِ عَذَابٍ."
+        ];
+
+        let deadDuaIndex = 0;
+
+        function renderDeadDua(index, animate = true) {
+            document.getElementById('dead-counter').textContent = `${toArabicNumbers(index + 1)} / ${toArabicNumbers(muslimDeadDuas.length)}`;
+            document.getElementById('dead-text').textContent = muslimDeadDuas[index];
+            document.getElementById('dead-progress').style.width = `${((index + 1) / muslimDeadDuas.length) * 100}%`;
+
+            const wrapper = document.getElementById('dead-text-wrapper');
+            if (animate) {
+                wrapper.classList.remove('dua-animate');
+                void wrapper.offsetWidth;
+                wrapper.classList.add('dua-animate');
+            }
+        }
+
+        function nextDeadDua() {
+            deadDuaIndex = (deadDuaIndex + 1) % muslimDeadDuas.length;
+            renderDeadDua(deadDuaIndex, true);
+        }
+
+        function prevDeadDua() {
+            deadDuaIndex = (deadDuaIndex - 1 + muslimDeadDuas.length) % muslimDeadDuas.length;
+            renderDeadDua(deadDuaIndex, true);
+        }
+
+        renderDeadDua(0, false);
+
+        /* =====================================================================
+           Adhkar (Morning, Evening, Sleep) & General Tasbih
+           ===================================================================== */
+        const adhkarData = {
+            morning: [
+                {
+                    text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+                    target: 1
+                },
+                {
+                    text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
+                    target: 1
+                },
+                {
+                    text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+                    target: 100
+                },
+                {
+                    text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+                    target: 10
+                },
+                {
+                    text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً.",
+                    target: 1
+                }
+            ],
+            evening: [
+                {
+                    text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+                    target: 1
+                },
+                {
+                    text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
+                    target: 1
+                },
+                {
+                    text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+                    target: 3
+                },
+                {
+                    text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+                    target: 3
+                },
+                {
+                    text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+                    target: 100
+                }
+            ],
+            sleep: [
+                {
+                    text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+                    target: 1
+                },
+                {
+                    text: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.",
+                    target: 3
+                },
+                {
+                    text: "سُبْحَانَ اللَّهِ.",
+                    target: 33
+                },
+                {
+                    text: "الْحَمْدُ لِلَّهِ.",
+                    target: 33
+                },
+                {
+                    text: "اللَّهُ أَكْبَرُ.",
+                    target: 34
+                }
+            ]
+        };
+
+        let currentAdhkarTab = 'morning';
+        const ADHKAR_COUNTS_KEY = 'sadaqah_hasan_adhkar_counts';
+        let adhkarCounts = {};
+        try {
+            adhkarCounts = JSON.parse(localStorage.getItem(ADHKAR_COUNTS_KEY) || '{}');
+        } catch (e) {
+            adhkarCounts = {};
+        }
+
+        function selectAdhkarTab(tabKey) {
+            currentAdhkarTab = tabKey;
+            const tabs = ['morning', 'evening', 'sleep', 'tasbih'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`adhkar-tab-${t}`);
+                if (!btn) return;
+                if (t === tabKey) {
+                    btn.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-[#2d473b] shadow-2xs";
+                } else {
+                    btn.className = "py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#5a6962] hover:text-[#1f2924]";
+                }
+            });
+
+            const listContainer = document.getElementById('adhkar-list-container');
+            const generalTasbihContainer = document.getElementById('general-tasbih-container');
+
+            if (tabKey === 'tasbih') {
+                listContainer.classList.add('hidden');
+                generalTasbihContainer.classList.remove('hidden');
+                updateGeneralTasbihUI();
+            } else {
+                generalTasbihContainer.classList.add('hidden');
+                listContainer.classList.remove('hidden');
+                renderAdhkarList(tabKey);
+            }
+        }
+
+        function renderAdhkarList(tabKey) {
+            const container = document.getElementById('adhkar-list-container');
+            const items = adhkarData[tabKey] || [];
+            container.innerHTML = '';
+
+            items.forEach((item, idx) => {
+                const key = `${tabKey}_${idx}`;
+                const current = adhkarCounts[key] || 0;
+                const isDone = current >= item.target;
+
+                const card = document.createElement('div');
+                card.className = `bg-white border ${isDone ? 'border-[#668f7b] bg-[#eef4f0]/40' : 'border-[#c8dcd1]'} rounded-2xl p-4 sm:p-5 transition-all`;
+                card.innerHTML = `
+                    <p class="font-quran text-lg sm:text-xl text-[#1f2924] leading-[2.05] mb-4 text-right">${item.text}</p>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs text-[#5a6962]">
+                            المستحب: <strong class="text-[#1f2924]">${toArabicNumbers(item.target)}</strong>
+                        </span>
+                        <button type="button" onclick="incrementSingleDhikr('${key}', ${item.target})"
+                            class="tasbih-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${isDone ? 'bg-[#eef4f0] text-[#2d473b] border border-[#c8dcd1]' : 'bg-[#4f7765] hover:bg-[#668f7b] text-white shadow-2xs'}">
+                            <span>تكرار</span>
+                            <span class="bg-white/25 px-2 py-0.5 rounded-lg">${toArabicNumbers(current)}</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function incrementSingleDhikr(key, target) {
+            adhkarCounts[key] = (adhkarCounts[key] || 0) + 1;
+            localStorage.setItem(ADHKAR_COUNTS_KEY, JSON.stringify(adhkarCounts));
+            if (navigator.vibrate) navigator.vibrate(20);
+            if (adhkarCounts[key] === target) {
+                showToast('أتممت العدد المستحب للذكر، تقبل الله');
+            }
+            renderAdhkarList(currentAdhkarTab);
+        }
+
+        const GEN_TASBIH_KEY = 'sadaqah_hasan_general_tasbih_counts';
+        const generalFormulas = [
+            "سُبْحَانَ اللَّهِ",
+            "الْحَمْدُ لِلَّهِ",
+            "لَا إِلَهَ إِلَّا اللَّهُ",
+            "اللَّهُ أَكْبَرُ",
+            "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+            "أَسْتَغْفِرُ اللَّهَ",
+            "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ"
+        ];
+
+        let genCounts = [0, 0, 0, 0, 0, 0, 0];
+        try {
+            const savedGen = JSON.parse(localStorage.getItem(GEN_TASBIH_KEY));
+            if (Array.isArray(savedGen) && savedGen.length === generalFormulas.length) {
+                genCounts = savedGen.map(n => parseInt(n, 10) || 0);
+            }
+        } catch (e) {}
+
+        let selectedGenIdx = 0;
+
+        function selectGeneralFormula(idx) {
+            selectedGenIdx = idx;
+            updateGeneralTasbihUI();
+        }
+
+        function updateGeneralTasbihUI() {
+            const count = genCounts[selectedGenIdx] || 0;
+            document.getElementById('active-gen-title').textContent = generalFormulas[selectedGenIdx];
+            document.getElementById('gen-tasbih-total').textContent = toArabicNumbers(count);
+
+            const cycle = count === 0 ? 0 : (count % 33 === 0 ? 33 : count % 33);
+            document.getElementById('gen-tasbih-cycle').textContent = `الدورة: ${toArabicNumbers(cycle)} / ٣٣`;
+            document.getElementById('gen-tasbih-ring').style.strokeDashoffset = RING_CIRCUMFERENCE - (cycle / 33) * RING_CIRCUMFERENCE;
+
+            const btns = document.querySelectorAll('.gen-formula-btn');
+            btns.forEach((btn, i) => {
+                if (i === selectedGenIdx) {
+                    btn.className = "gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold border transition-all bg-white border-[#4f7765] text-[#2d473b] shadow-2xs";
+                } else {
+                    btn.className = "gen-formula-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]";
+                }
+            });
+        }
+
+        function incrementGeneralTasbih() {
+            genCounts[selectedGenIdx] = (genCounts[selectedGenIdx] || 0) + 1;
+            const count = genCounts[selectedGenIdx];
+            localStorage.setItem(GEN_TASBIH_KEY, JSON.stringify(genCounts));
+            updateGeneralTasbihUI();
+
+            if (navigator.vibrate) navigator.vibrate(25);
+            if (count % 100 === 0) {
+                if (navigator.vibrate) navigator.vibrate([40, 50, 40]);
+                showToast(`ما شاء الله! أتممت ${toArabicNumbers(count)} مرة بنية الصدقة لجدنا حسن`);
+            } else if (count % 33 === 0) {
+                if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+                showToast(`تقبل الله! أتممت ٣٣ مرة (المجموع: ${toArabicNumbers(count)})`);
+            }
+        }
+
+        function resetGeneralTasbih() {
+            genCounts[selectedGenIdx] = 0;
+            localStorage.setItem(GEN_TASBIH_KEY, JSON.stringify(genCounts));
+            updateGeneralTasbihUI();
+            showToast('تم تصفير عداد الذكر');
+        }
+
+        selectAdhkarTab('morning');
+
+        /* =====================================================================
+           Secret Owner Statistics Panel & Visitor Tracking
+           ===================================================================== */
+        const OWNER_FLAG_KEY = 'is_owner';
+        const VISITS_LOG_KEY = 'sadaqah_hasan_external_visits';
+        const SESSION_VISIT_KEY = 'sadaqah_hasan_session_counted';
+
+        /* ---------------------------------------------------------------------
+           Firebase Firestore Configuration Placeholder (Disabled / Commented)
+           ---------------------------------------------------------------------
+           const firebaseConfig = {
+               apiKey: "YOUR_API_KEY",
+               authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+               projectId: "YOUR_PROJECT_ID",
+               storageBucket: "YOUR_PROJECT_ID.appspot.com",
+               messagingSenderId: "YOUR_SENDER_ID",
+               appId: "YOUR_APP_ID"
+           };
+           --------------------------------------------------------------------- */
+
+        function checkOwnerAndTrackVisit() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const isOwnerParam = urlParams.get('owner') === '1';
+
+            if (isOwnerParam) {
+                localStorage.setItem(OWNER_FLAG_KEY, 'true');
+                const cleanUrl = window.location.origin + window.location.pathname;
+                window.history.replaceState({}, document.title, cleanUrl);
+                toggleOwnerModal(true);
+            }
+
+            const isOwner = localStorage.getItem(OWNER_FLAG_KEY) === 'true';
+
+            if (isOwner) {
+                if (!isOwnerParam) {
+                    document.getElementById('secret-reopen-dot').classList.remove('hidden');
+                }
+            } else {
+                if (!sessionStorage.getItem(SESSION_VISIT_KEY)) {
+                    sessionStorage.setItem(SESSION_VISIT_KEY, 'true');
+                    recordExternalVisit();
+                }
+            }
+        }
+
+        function recordExternalVisit() {
+            try {
+                const visits = JSON.parse(localStorage.getItem(VISITS_LOG_KEY) || '[]');
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('ar-EG', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                const formattedTime = now.toLocaleTimeString('ar-EG', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                visits.unshift({
+                    timestamp: now.toISOString(),
+                    display: `${formattedDate} — الساعة ${formattedTime}`
+                });
+
+                if (visits.length > 200) visits.length = 200;
+                localStorage.setItem(VISITS_LOG_KEY, JSON.stringify(visits));
+            } catch (err) {
+                console.error('Error recording visit:', err);
+            }
+        }
+
+        let headerTapCount = 0;
+        let headerTapTimer = null;
+        document.getElementById('memorial-header-text').addEventListener('click', () => {
+            headerTapCount += 1;
+            clearTimeout(headerTapTimer);
+
+            if (headerTapCount >= 3) {
+                headerTapCount = 0;
+                localStorage.setItem(OWNER_FLAG_KEY, 'true');
+                toggleOwnerModal(true);
+            } else {
+                headerTapTimer = setTimeout(() => {
+                    headerTapCount = 0;
+                }, 700);
+            }
         });
-      }
 
-      if (hideOwnerPanelBtn) {
-        hideOwnerPanelBtn.addEventListener('click', hideOwnerPanel);
-      }
+        function renderOwnerStats() {
+            const visits = JSON.parse(localStorage.getItem(VISITS_LOG_KEY) || '[]');
+            document.getElementById('owner-visits-count').textContent = toArabicNumbers(visits.length);
+            const listEl = document.getElementById('owner-visits-list');
+            listEl.innerHTML = '';
 
-      if (ownerDotBtn) {
-        ownerDotBtn.addEventListener('click', showOwnerPanel);
-      }
+            if (visits.length === 0) {
+                listEl.innerHTML = '<li class="text-center text-[#5a6962] py-6 bg-[#eef4f0]/60 rounded-2xl">لا توجد زيارات خارجية مسجلة حتى الآن</li>';
+                return;
+            }
 
-      if (copyFamilyLinkBtn) {
-        copyFamilyLinkBtn.addEventListener('click', function () {
-          copyTextToClipboard(getCleanUrl(), 'تم نسخ رابط العائلة النظيف بنجاح');
-        });
-      }
-    })();
-  </script>
+            visits.forEach((visit, idx) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between bg-[#eef4f0]/60 border border-[#c8dcd1] px-3.5 py-2.5 rounded-xl';
+                li.innerHTML = `
+                    <span class="text-[#1f2924] font-medium">${visit.display}</span>
+                    <span class="text-[11px] text-[#5a6962]">#${toArabicNumbers(visits.length - idx)}</span>
+                `;
+                listEl.appendChild(li);
+            });
+        }
+
+        function toggleOwnerModal(show) {
+            const modal = document.getElementById('owner-modal');
+            const dot = document.getElementById('secret-reopen-dot');
+            if (show) {
+                renderOwnerStats();
+                modal.classList.remove('hidden');
+                dot.classList.add('hidden');
+            } else {
+                modal.classList.add('hidden');
+                dot.classList.remove('hidden');
+            }
+        }
+
+        function hideOwnerPanel() {
+            toggleOwnerModal(false);
+        }
+
+        function clearVisitorLogs() {
+            localStorage.removeItem(VISITS_LOG_KEY);
+            renderOwnerStats();
+            showToast('تم مسح سجل الزيارات');
+        }
+
+        function copyFamilyLink() {
+            const cleanUrl = window.location.origin + window.location.pathname;
+            const tempInput = document.createElement('input');
+            tempInput.value = cleanUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط العائلة النظيف بنجاح');
+            } catch (e) {
+                showToast('تعذر النسخ التلقائي، انسخ الرابط من المتصفح');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        checkOwnerAndTrackVisit();
+    </script>
 </body>
 </html>
