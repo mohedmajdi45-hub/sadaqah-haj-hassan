@@ -342,7 +342,7 @@
 
                         <button type="button" onclick="selectHasanTasbihDua(2)"
                             class="hasan-tasbih-option w-full text-right font-quran text-lg sm:text-xl px-4 py-3 rounded-2xl border transition-all duration-200 flex items-center justify-between bg-white/85 border-[#c8dcd1]/80 text-[#1f2924] hover:border-[#668f7b]">
-                            <span>اللَّهُمَّ اجْمَعْنَا بِجَدِّنَا حَسَن فِي الْفِرْدَوْسِ الْأَعْلَى</span>
+                            <span>اللَّهُمَّ اجْعَلْ قَبْرَ جَدِّنَا حَسَن رَوْضَةً مِنَ الْجَنَّةِ</span>
                             <span class="hasan-tasbih-badge text-xs font-tajawal font-medium bg-[#eef4f0] text-[#5a6962] px-2.5 py-0.5 rounded-full">٠</span>
                         </button>
                     </div>
@@ -536,6 +536,18 @@
     </main>
 
     <!-- Footer -->
+    <footer class="w-full border-t border-[#c8dcd1] bg-[#eef4f0]/60 py-8 px-4 text-center">
+        <div class="max-w-xl mx-auto">
+            <p class="font-quran text-base sm:text-lg text-[#1f2924] leading-relaxed mb-3">
+                إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ
+            </p>
+            <div class="w-12 h-px bg-[#c8dcd1] mx-auto my-3"></div>
+            <p class="text-sm sm:text-base font-bold text-[#2d473b]">
+                نسألكم الدعاء بالرحمة والمغفرة للحاج حسن مرسي عثمان
+            </p>
+        </div>
+    </footer>
+
     <!-- Bottom Navigation Bar (4 items including Day/Night toggle) -->
     <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#c8dcd1] shadow-[0_-4px_20px_rgba(79,119,101,0.05)]">
         <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 py-1.5">
@@ -587,13 +599,13 @@
     <div id="photo-lightbox" role="dialog" aria-modal="true" aria-label="عرض صورة المغفور له الحاج حسن مرسي عثمان"
         onclick="handleLightboxBackdropClick(event)"
         class="hidden fixed inset-0 z-50 bg-[#1f2924]/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 select-none">
-        <div class="w-full max-w-2xl flex items-center justify-end bg-white/95 border border-[#c8dcd1] rounded-2xl px-3 py-2 shadow-lg z-10 mb-3">
+        <div class="w-full max-w-4xl flex items-center justify-start mb-2.5 z-10">
             <button type="button" onclick="closePhotoLightbox()" aria-label="إغلاق نافذة الصورة" title="إغلاق"
-                class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#4f7765] hover:bg-[#668f7b] text-white text-xs sm:text-sm font-medium transition-colors active:scale-95">
-                <span>إغلاق</span>
+                class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#4f7765] hover:bg-[#668f7b] text-white text-xs sm:text-sm font-medium transition-colors active:scale-95 shadow-lg">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
+                <span>إغلاق</span>
             </button>
         </div>
 
@@ -1167,7 +1179,7 @@
         const hasanTasbihDuas = [
             "اللَّهُمَّ اغْفِرْ لِجَدِّنَا حَسَن وَارْحَمْهُ رَحْمَةً وَاسِعَةً",
             "اللَّهُمَّ نَوِّرْ قَبْرَ جَدِّنَا حَسَن وَآنِسْ وَحْشَتَهُ",
-            "اللَّهُمَّ اجْمَعْنَا بِجَدِّنَا حَسَن فِي الْفِرْدَوْسِ الْأَعْلَى"
+            "اللَّهُمَّ اجْعَلْ قَبْرَ جَدِّنَا حَسَن رَوْضَةً مِنَ الْجَنَّةِ"
         ];
 
         let hasanTasbihCounts = [0, 0, 0];
