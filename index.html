@@ -156,26 +156,8 @@
 </head>
 <body class="bg-white text-[#1f2924] antialiased selection:bg-[#eef4f0] selection:text-[#2d473b] min-h-screen flex flex-col justify-between pb-24">
 
-    <!-- Tiny subtle corner dot in top-left shown when owner panel is hidden -->
-    <button id="secret-reopen-dot" type="button" onclick="toggleOwnerModal(true)" title="إظهار الإحصائيات"
-        aria-label="إظهار لوحة الإحصائيات"
-        class="hidden fixed top-3 left-3 z-50 w-2.5 h-2.5 rounded-full bg-[#c8dcd1] hover:bg-[#4f7765] transition-colors duration-300 focus:outline-none"></button>
-
-    <!-- Top controls: Day/Night toggle + Install button -->
-    <div id="top-controls" class="fixed top-3 right-3 z-40 flex items-center gap-2">
-        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()"
-            aria-label="تبديل الوضع النهاري والليلي" title="الوضع الليلي / النهاري"
-            class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-white/95 backdrop-blur-xs border border-[#c8dcd1] text-[#1f2924] hover:text-[#4f7765] hover:bg-[#eef4f0]/60 shadow-2xs rounded-full transition-all duration-200 active:scale-95">
-            <!-- Moon icon (shown in light mode) -->
-            <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 text-[#4f7765]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-            </svg>
-            <!-- Sun icon (shown in dark mode) -->
-            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="hidden w-4 h-4 sm:w-5 sm:h-5 text-[#d4b895]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-        </button>
-
+    <!-- Top controls: Static Install button at the top of the page -->
+    <div id="top-controls" class="absolute top-3 right-3 z-40 flex items-center gap-2">
         <div id="install-container">
             <button id="install-btn" type="button" onclick="handleInstallClick()"
                 class="flex items-center gap-1.5 bg-white/95 backdrop-blur-xs border border-[#c8dcd1] text-[#1f2924] hover:text-[#4f7765] hover:bg-[#eef4f0]/60 shadow-2xs px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95">
@@ -554,21 +536,9 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full border-t border-[#c8dcd1] bg-[#eef4f0]/60 py-8 px-4 text-center">
-        <div class="max-w-xl mx-auto">
-            <p class="font-quran text-base sm:text-lg text-[#1f2924] leading-relaxed mb-3">
-                إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ
-            </p>
-            <div class="w-12 h-px bg-[#c8dcd1] mx-auto my-3"></div>
-            <p class="text-sm sm:text-base font-bold text-[#2d473b]">
-                نسألكم الدعاء بالرحمة والمغفرة للحاج حسن مرسي عثمان
-            </p>
-        </div>
-    </footer>
-
-    <!-- Bottom Navigation Bar (3 Main Sections) -->
+    <!-- Bottom Navigation Bar (4 items including Day/Night toggle) -->
     <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#c8dcd1] shadow-[0_-4px_20px_rgba(79,119,101,0.05)]">
-        <div class="max-w-2xl mx-auto grid grid-cols-3 px-2 py-1.5">
+        <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 py-1.5">
             <button type="button" id="nav-home" onclick="switchMainSection('home')"
                 class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#2d473b] bg-[#eef4f0] font-bold transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -591,6 +561,18 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
                 <span class="text-xs">الأذكار والتسبيح</span>
+            </button>
+
+            <button id="theme-toggle-btn" type="button" onclick="toggleTheme()"
+                aria-label="تبديل الوضع النهاري والليلي" title="الوضع الليلي / النهاري"
+                class="flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-[#5a6962] hover:text-[#4f7765] font-medium transition-all">
+                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5 text-[#4f7765]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="hidden w-5 h-5 mb-0.5 text-[#d4b895]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span class="text-xs">الوضع الليلي</span>
             </button>
         </div>
     </nav>
@@ -673,17 +655,13 @@
                     <p class="text-xs text-[#5a6962]">إجمالي الزيارات الخارجية المسجلة</p>
                     <p id="owner-visits-count" class="text-2xl sm:text-3xl font-bold text-[#2d473b] mt-0.5">٠</p>
                 </div>
-                <button type="button" onclick="copyFamilyLink()"
-                    class="flex items-center gap-1.5 bg-white hover:bg-[#4f7765] text-[#2d473b] hover:text-white border border-[#c8dcd1] px-3.5 py-2 rounded-xl text-xs font-bold shadow-2xs transition-all active:scale-95">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                    </svg>
-                    <span>نسخ رابط العائلة</span>
-                </button>
+                <span class="text-[11px] font-bold bg-white text-[#4f7765] border border-[#c8dcd1] px-2.5 py-1 rounded-full">
+                    سجل الزوار
+                </span>
             </div>
 
             <div class="flex-grow overflow-y-auto mb-4 pr-1">
-                <p class="text-xs font-bold text-[#1f2924] mb-2">سجل أوقات الزيارات:</p>
+                <p class="text-xs font-bold text-[#1f2924] mb-2">سجل أوقات الزيارات ونوع الجهاز:</p>
                 <ul id="owner-visits-list" class="space-y-2 text-xs text-[#5a6962]"></ul>
             </div>
 
@@ -695,6 +673,37 @@
                     إخفاء اللوحة
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- Passcode Modal for Triple-Tap Owner Access -->
+    <div id="owner-passcode-modal" class="hidden fixed inset-0 z-50 bg-[#1f2924]/50 backdrop-blur-2xs flex items-center justify-center p-4">
+        <div class="bg-white border border-[#c8dcd1] rounded-3xl max-w-xs w-full p-6 shadow-2xl text-right">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-[#1f2924]">تأكيد هوية المالك</h3>
+                <button type="button" onclick="closePasscodeModal()" class="text-[#5a6962] hover:text-[#1f2924] p-1 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <p class="text-xs text-[#5a6962] mb-3 leading-relaxed">
+                أدخل كلمة السر لفتح لوحة الإحصائيات:
+            </p>
+            <form id="owner-passcode-form" onsubmit="verifyOwnerPasscode(event)" class="space-y-3">
+                <input id="owner-passcode-input" type="password" inputmode="numeric" autocomplete="off"
+                    placeholder="كلمة السر"
+                    class="w-full px-3.5 py-2.5 rounded-2xl bg-[#eef4f0]/65 border border-[#c8dcd1] text-[#1f2924] text-sm focus:outline-none focus:border-[#4f7765]">
+                <p id="owner-passcode-error" class="hidden text-xs text-red-600 font-medium">كلمة السر غير صحيحة</p>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closePasscodeModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-[#5a6962] hover:bg-[#eef4f0] transition-colors">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#4f7765] hover:bg-[#668f7b] text-white transition-colors">
+                        دخول
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -949,7 +958,7 @@
                 {
                     grade: "صحيح",
                     source: "صحيح البخاري",
-                    text: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ، اللَّهُمَّ ارْحَمْ جَدَّنَا حَسَناً وَآنِسْ وَحْشَتَهُ."
+                    text: "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ، اللَّمَّ ارْحَمْ جَدَّنَا حَسَناً وَآنِسْ وَحْشَتَهُ."
                 },
                 {
                     grade: "صحيح",
@@ -1490,24 +1499,65 @@
         selectAdhkarTab('morning');
 
         /* =====================================================================
-           Secret Owner Statistics Panel & Visitor Tracking
+           Secret Owner Statistics Panel & Visitor Tracking (Local Storage)
            ===================================================================== */
         const OWNER_FLAG_KEY = 'is_owner';
         const VISITS_LOG_KEY = 'sadaqah_hasan_external_visits';
-        const SESSION_VISIT_KEY = 'sadaqah_hasan_session_counted';
+        // Passcode required when opening owner panel via triple-tap
+        const OWNER_PASSCODE = '1012';
 
-        /* ---------------------------------------------------------------------
-           Firebase Firestore Configuration Placeholder (Disabled / Commented)
-           ---------------------------------------------------------------------
-           const firebaseConfig = {
-               apiKey: "YOUR_API_KEY",
-               authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-               projectId: "YOUR_PROJECT_ID",
-               storageBucket: "YOUR_PROJECT_ID.appspot.com",
-               messagingSenderId: "YOUR_SENDER_ID",
-               appId: "YOUR_APP_ID"
-           };
-           --------------------------------------------------------------------- */
+        function detectDeviceType() {
+            const ua = navigator.userAgent || '';
+            if (/iPhone|iPad|iPod/i.test(ua)) {
+                return 'آيفون';
+            }
+            if (/Android/i.test(ua)) {
+                return 'أندرويد';
+            }
+            return 'كمبيوتر';
+        }
+
+        function buildVisitEntry() {
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('ar-EG', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const formattedTime = now.toLocaleTimeString('ar-EG', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const device = detectDeviceType();
+
+            return {
+                timestamp: now.toISOString(),
+                device,
+                display: `${formattedDate} — الساعة ${formattedTime} • ${device}`
+            };
+        }
+
+        function readLocalVisits() {
+            try {
+                const visits = JSON.parse(localStorage.getItem(VISITS_LOG_KEY) || '[]');
+                return Array.isArray(visits) ? visits : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function recordExternalVisit() {
+            try {
+                const entry = buildVisitEntry();
+                const visits = readLocalVisits();
+                visits.unshift(entry);
+                if (visits.length > 200) visits.length = 200;
+                localStorage.setItem(VISITS_LOG_KEY, JSON.stringify(visits));
+            } catch (err) {
+                console.error('Error recording visit:', err);
+            }
+        }
 
         function checkOwnerAndTrackVisit() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1518,46 +1568,42 @@
                 const cleanUrl = window.location.origin + window.location.pathname;
                 window.history.replaceState({}, document.title, cleanUrl);
                 toggleOwnerModal(true);
+                return;
             }
 
+            // Record every app open/load for non-owner visitors
             const isOwner = localStorage.getItem(OWNER_FLAG_KEY) === 'true';
-
-            if (isOwner) {
-                if (!isOwnerParam) {
-                    document.getElementById('secret-reopen-dot').classList.remove('hidden');
-                }
-            } else {
-                if (!sessionStorage.getItem(SESSION_VISIT_KEY)) {
-                    sessionStorage.setItem(SESSION_VISIT_KEY, 'true');
-                    recordExternalVisit();
-                }
+            if (!isOwner) {
+                recordExternalVisit();
             }
         }
 
-        function recordExternalVisit() {
-            try {
-                const visits = JSON.parse(localStorage.getItem(VISITS_LOG_KEY) || '[]');
-                const now = new Date();
-                const formattedDate = now.toLocaleDateString('ar-EG', {
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                });
-                const formattedTime = now.toLocaleTimeString('ar-EG', {
-                    hour: '2-digit',
-                    minute: '2-digit'
-                });
+        function openPasscodeModal() {
+            const modal = document.getElementById('owner-passcode-modal');
+            const input = document.getElementById('owner-passcode-input');
+            const errorEl = document.getElementById('owner-passcode-error');
+            errorEl.classList.add('hidden');
+            input.value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
 
-                visits.unshift({
-                    timestamp: now.toISOString(),
-                    display: `${formattedDate} — الساعة ${formattedTime}`
-                });
+        function closePasscodeModal() {
+            document.getElementById('owner-passcode-modal').classList.add('hidden');
+            document.getElementById('owner-passcode-error').classList.add('hidden');
+        }
 
-                if (visits.length > 200) visits.length = 200;
-                localStorage.setItem(VISITS_LOG_KEY, JSON.stringify(visits));
-            } catch (err) {
-                console.error('Error recording visit:', err);
+        function verifyOwnerPasscode(event) {
+            event.preventDefault();
+            const input = document.getElementById('owner-passcode-input');
+            const errorEl = document.getElementById('owner-passcode-error');
+            if (input.value.trim() === OWNER_PASSCODE) {
+                localStorage.setItem(OWNER_FLAG_KEY, 'true');
+                closePasscodeModal();
+                toggleOwnerModal(true);
+            } else {
+                errorEl.classList.remove('hidden');
+                input.select();
             }
         }
 
@@ -1569,8 +1615,11 @@
 
             if (headerTapCount >= 3) {
                 headerTapCount = 0;
-                localStorage.setItem(OWNER_FLAG_KEY, 'true');
-                toggleOwnerModal(true);
+                if (localStorage.getItem(OWNER_FLAG_KEY) === 'true') {
+                    toggleOwnerModal(true);
+                } else {
+                    openPasscodeModal();
+                }
             } else {
                 headerTapTimer = setTimeout(() => {
                     headerTapCount = 0;
@@ -1579,7 +1628,7 @@
         });
 
         function renderOwnerStats() {
-            const visits = JSON.parse(localStorage.getItem(VISITS_LOG_KEY) || '[]');
+            const visits = readLocalVisits();
             document.getElementById('owner-visits-count').textContent = toArabicNumbers(visits.length);
             const listEl = document.getElementById('owner-visits-list');
             listEl.innerHTML = '';
@@ -1590,11 +1639,15 @@
             }
 
             visits.forEach((visit, idx) => {
+                const deviceLabel = visit.device || 'كمبيوتر';
                 const li = document.createElement('li');
-                li.className = 'flex items-center justify-between bg-[#eef4f0]/60 border border-[#c8dcd1] px-3.5 py-2.5 rounded-xl';
+                li.className = 'flex items-center justify-between gap-2 bg-[#eef4f0]/60 border border-[#c8dcd1] px-3.5 py-2.5 rounded-xl';
                 li.innerHTML = `
-                    <span class="text-[#1f2924] font-medium">${visit.display}</span>
-                    <span class="text-[11px] text-[#5a6962]">#${toArabicNumbers(visits.length - idx)}</span>
+                    <div class="text-right">
+                        <span class="block text-[#1f2924] font-medium">${visit.display.replace(` • ${deviceLabel}`, '')}</span>
+                        <span class="inline-block mt-1 text-[11px] font-bold text-[#2d473b] bg-white border border-[#c8dcd1] px-2 py-0.5 rounded-full">الجهاز: ${deviceLabel}</span>
+                    </div>
+                    <span class="text-[11px] text-[#5a6962] shrink-0">#${toArabicNumbers(visits.length - idx)}</span>
                 `;
                 listEl.appendChild(li);
             });
@@ -1602,14 +1655,11 @@
 
         function toggleOwnerModal(show) {
             const modal = document.getElementById('owner-modal');
-            const dot = document.getElementById('secret-reopen-dot');
             if (show) {
                 renderOwnerStats();
                 modal.classList.remove('hidden');
-                dot.classList.add('hidden');
             } else {
                 modal.classList.add('hidden');
-                dot.classList.remove('hidden');
             }
         }
 
@@ -1621,22 +1671,6 @@
             localStorage.removeItem(VISITS_LOG_KEY);
             renderOwnerStats();
             showToast('تم مسح سجل الزيارات');
-        }
-
-        function copyFamilyLink() {
-            const cleanUrl = window.location.origin + window.location.pathname;
-            const tempInput = document.createElement('input');
-            tempInput.value = cleanUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            tempInput.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast('تم نسخ رابط العائلة النظيف بنجاح');
-            } catch (e) {
-                showToast('تعذر النسخ التلقائي، انسخ الرابط من المتصفح');
-            }
-            document.body.removeChild(tempInput);
         }
 
         checkOwnerAndTrackVisit();
