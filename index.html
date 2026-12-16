@@ -45,7 +45,7 @@
     </script>
 
     <style>
-        /* Calm sage-green light mode defaults */
+        /* Soft eye-friendly sage-green light mode defaults */
         body {
             font-family: 'Tajawal', sans-serif;
             background-color: #ffffff;
@@ -55,7 +55,7 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Soft muted eye-friendly dark mode palette */
+        /* Muted eye-friendly dark mode palette */
         html.dark-soft body {
             background-color: #232927;
             color: #e3e7e5;
@@ -156,7 +156,7 @@
 </head>
 <body class="bg-white text-[#1f2924] antialiased selection:bg-[#eef4f0] selection:text-[#2d473b] min-h-screen flex flex-col justify-between pb-24">
 
-    <!-- Discreet top-left dot shown only when owner panel is hidden -->
+    <!-- Tiny subtle corner dot in top-left shown when owner panel is hidden -->
     <button id="secret-reopen-dot" type="button" onclick="toggleOwnerModal(true)" title="إظهار الإحصائيات"
         aria-label="إظهار لوحة الإحصائيات"
         class="hidden fixed top-3 left-3 z-50 w-2.5 h-2.5 rounded-full bg-[#c8dcd1] hover:bg-[#4f7765] transition-colors duration-300 focus:outline-none"></button>
@@ -187,10 +187,10 @@
         </div>
     </div>
 
-    <!-- Main Page Content -->
+    <!-- Main Content Container -->
     <main class="w-full max-w-2xl mx-auto px-4 pt-14 pb-6 sm:pt-16 sm:pb-10 flex-grow">
 
-        <!-- 1. Header & Memorial Frame -->
+        <!-- 1. Top Basmala, Two-line Memorial Header, and Portrait Frame -->
         <header class="text-center mb-8 sm:mb-10">
             <p class="font-quran text-xl sm:text-2xl text-[#4f7765] font-bold mb-4 tracking-wide">
                 بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
@@ -206,14 +206,17 @@
                 </p>
             </div>
 
-            <!-- Calm frame with full uncropped image (object-contain) + automatic fallback -->
+            <!-- Calm frame with full uncropped portrait (object-contain) + graceful fallback -->
             <div class="mt-6 flex justify-center">
                 <div class="relative w-full max-w-xs sm:max-w-sm bg-[#eef4f0]/70 border border-[#c8dcd1] rounded-3xl p-2.5 shadow-[0_4px_20px_-4px_rgba(79,119,101,0.08)]">
-                    <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden bg-white flex items-center justify-center">
+                    <button id="open-photo-lightbox-btn" type="button" onclick="openPhotoLightbox()"
+                        aria-label="عرض صورة المغفور له بإذن الله الحاج حسن مرسي عثمان"
+                        title="اضغط لعرض الصورة"
+                        class="group relative w-full h-64 sm:h-72 rounded-2xl overflow-hidden bg-white flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#4f7765] cursor-pointer">
                         <img id="deceased-photo"
                             src="https://res.cloudinary.com/sldbrcww/image/upload/f_auto,q_auto/145772"
                             alt="المغفور له بإذن الله الحاج حسن مرسي عثمان"
-                            class="w-full h-full object-contain transition-opacity duration-500"
+                            class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                             onerror="handleImageError(this)">
 
                         <div id="photo-fallback" class="hidden flex-col items-center justify-center text-center p-6 w-full h-full bg-gradient-to-b from-[#eef4f0] to-white">
@@ -225,7 +228,7 @@
                             <p class="font-quran text-lg font-bold text-[#1f2924]">الحَاجُّ حَسَن مُرْسِي عُثْمَان</p>
                             <p class="text-xs text-[#5a6962] mt-1">رحمه الله رحمةً واسعة وأسكنه فسيح جناته</p>
                         </div>
-                    </div>
+                    </button>
                 </div>
             </div>
         </header>
@@ -233,7 +236,7 @@
         <div class="w-24 h-px bg-[#c8dcd1] mx-auto my-7"></div>
 
         <!-- ===================================================================
-             Tab 1: «جدنا حسن» (3-tab Supplications + Grandfather Tasbih)
+             Section 1: «جدنا حسن» (3-tab Supplications + 3-Dua Tasbih)
              =================================================================== -->
         <div id="page-home" class="page-section dua-animate">
             <section aria-labelledby="duas-section-title" class="mb-10">
@@ -252,7 +255,7 @@
                     class="group relative bg-white border border-[#c8dcd1] hover:border-[#668f7b] rounded-3xl p-5 sm:p-8 shadow-[0_8px_30px_rgb(79,119,101,0.05)] transition-all duration-300 cursor-pointer select-none min-h-[320px] sm:min-h-[340px] flex flex-col justify-between">
 
                     <div>
-                        <!-- 3 small tabs -->
+                        <!-- 3 tabs at top of card -->
                         <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-[#eef4f0] p-1 rounded-2xl mb-4 border border-[#c8dcd1]" onclick="event.stopPropagation()">
                             <button type="button" id="tab-bukhari" onclick="selectDuaCategory('bukhari')"
                                 class="py-2 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-white text-[#2d473b] shadow-2xs">
@@ -268,7 +271,7 @@
                             </button>
                         </div>
 
-                        <!-- Grade and Source -->
+                        <!-- Grade & Source -->
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <div class="flex items-center gap-2">
                                 <span id="dua-grade" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#eef4f0] text-[#4f7765] border border-[#c8dcd1]">
@@ -283,7 +286,7 @@
                             </span>
                         </div>
 
-                        <!-- Mandatory note above supplication text -->
+                        <!-- Calm note above supplication text -->
                         <p class="text-[11px] sm:text-xs text-[#5a6962] bg-[#eef4f0]/65 border border-[#c8dcd1]/80 rounded-xl px-3 py-1.5 mb-5 text-center">
                             مأخوذ من هدي النبي ﷺ ومُخصَّص للدعاء للمتوفى (وليس بالنص الحرفي للحديث)
                         </p>
@@ -324,7 +327,7 @@
 
             <div class="w-24 h-px bg-[#c8dcd1] mx-auto my-8"></div>
 
-            <!-- Grandfather Tasbih: 3 supplications stacked vertically for «جدنا حسن» -->
+            <!-- Tasbih Section: 3 supplications stacked for «جدنا حسن» -->
             <section aria-labelledby="tasbih-section-title" class="bg-[#eef4f0]/65 border border-[#c8dcd1] rounded-3xl p-5 sm:p-7">
                 <div class="flex items-center justify-between mb-4">
                     <h2 id="tasbih-section-title" class="text-base sm:text-lg font-bold text-[#1f2924] flex items-center gap-2">
@@ -391,7 +394,7 @@
         </div>
 
         <!-- ===================================================================
-             Tab 2: «موتى المسلمين» (10 general supplications for all Muslim deceased)
+             Section 2: «موتى المسلمين» (10 supplications for all Muslim deceased)
              =================================================================== -->
         <div id="page-muslim-dead" class="page-section hidden dua-animate">
             <section aria-labelledby="muslim-dead-title">
@@ -452,7 +455,7 @@
         </div>
 
         <!-- ===================================================================
-             Tab 3: «الأذكار والتسبيح» (Morning, Evening, Sleep + General Tasbih)
+             Section 3: «الأذكار والتسبيح» (Morning, Evening, Sleep + General Tasbih)
              =================================================================== -->
         <div id="page-adhkar" class="page-section hidden dua-animate">
             <section aria-labelledby="adhkar-section-title">
@@ -550,13 +553,12 @@
 
     </main>
 
-    <!-- 4. Footer -->
+    <!-- Footer -->
     <footer class="w-full border-t border-[#c8dcd1] bg-[#eef4f0]/60 py-8 px-4 text-center">
         <div class="max-w-xl mx-auto">
             <p class="font-quran text-base sm:text-lg text-[#1f2924] leading-relaxed mb-3">
-                «إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»
+                إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ
             </p>
-            <p class="text-xs text-[#5a6962] mb-3">رواه مسلم</p>
             <div class="w-12 h-px bg-[#c8dcd1] mx-auto my-3"></div>
             <p class="text-sm sm:text-base font-bold text-[#2d473b]">
                 نسألكم الدعاء بالرحمة والمغفرة للحاج حسن مرسي عثمان
@@ -597,6 +599,30 @@
     <div id="toast-notification"
         class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#1f2924]/95 text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-lg whitespace-nowrap">
         تقبل الله طاعتكم
+    </div>
+
+    <!-- Simple Lightbox Modal for Viewing the Portrait (no zoom controls or gestures) -->
+    <div id="photo-lightbox" role="dialog" aria-modal="true" aria-label="عرض صورة المغفور له الحاج حسن مرسي عثمان"
+        onclick="handleLightboxBackdropClick(event)"
+        class="hidden fixed inset-0 z-50 bg-[#1f2924]/80 backdrop-blur-xs flex flex-col items-center justify-center p-4 select-none">
+        <div class="w-full max-w-2xl flex items-center justify-end bg-white/95 border border-[#c8dcd1] rounded-2xl px-3 py-2 shadow-lg z-10 mb-3">
+            <button type="button" onclick="closePhotoLightbox()" aria-label="إغلاق نافذة الصورة" title="إغلاق"
+                class="flex items-center gap-1.5 px-3.5 h-9 rounded-xl bg-[#4f7765] hover:bg-[#668f7b] text-white text-xs sm:text-sm font-medium transition-colors active:scale-95">
+                <span>إغلاق</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="lightbox-viewport"
+            class="relative flex-grow w-full max-w-4xl flex items-center justify-center overflow-hidden rounded-2xl">
+            <img id="lightbox-image"
+                src="https://res.cloudinary.com/sldbrcww/image/upload/f_auto,q_auto/145772"
+                alt="صورة المغفور له بإذن الله الحاج حسن مرسي عثمان"
+                draggable="false"
+                class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl">
+        </div>
     </div>
 
     <!-- Install Instructions Modal (Android & iOS) -->
@@ -698,7 +724,7 @@
         applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
 
         /* =====================================================================
-           PWA Manifest & Install Handling
+           Embedded PWA Manifest & Standalone Install Handling
            ===================================================================== */
         function isStandaloneMode() {
             return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -791,6 +817,41 @@
                 fallback.classList.add('flex');
             }
         }
+
+        /* =====================================================================
+           Simple Portrait Lightbox Controls (No Zoom Controls or Gestures)
+           ===================================================================== */
+        function openPhotoLightbox() {
+            const deceasedImg = document.getElementById('deceased-photo');
+            if (!deceasedImg || deceasedImg.classList.contains('hidden')) return;
+
+            const lightbox = document.getElementById('photo-lightbox');
+            const lightboxImg = document.getElementById('lightbox-image');
+            if (lightboxImg && deceasedImg.src) {
+                lightboxImg.src = deceasedImg.src;
+            }
+            lightbox.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closePhotoLightbox() {
+            const lightbox = document.getElementById('photo-lightbox');
+            if (!lightbox || lightbox.classList.contains('hidden')) return;
+            lightbox.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function handleLightboxBackdropClick(event) {
+            if (event.target.id === 'photo-lightbox' || event.target.id === 'lightbox-viewport') {
+                closePhotoLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePhotoLightbox();
+            }
+        });
 
         updateInstallButtonVisibility();
 
@@ -1088,7 +1149,7 @@
         renderDua(0, false);
 
         /* =====================================================================
-           Grandfather Tasbih (3 Supplications for «جدنا حسن»)
+           Grandfather Tasbih (3 Supplications stacked for «جدنا حسن»)
            ===================================================================== */
         const HASAN_TASBIH_COUNTS_KEY = 'sadaqah_hasan_tasbih_counts';
         const HASAN_TASBIH_IDX_KEY = 'sadaqah_hasan_tasbih_idx';
@@ -1212,7 +1273,7 @@
         renderDeadDua(0, false);
 
         /* =====================================================================
-           Adhkar (Morning, Evening, Sleep) & General Tasbih
+           Adhkar (Morning, Evening, Sleep) & Comprehensive Tasbih
            ===================================================================== */
         const adhkarData = {
             morning: [
