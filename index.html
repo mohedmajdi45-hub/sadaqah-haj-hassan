@@ -667,8 +667,8 @@
                     <p class="text-xs text-[#5a6962]">إجمالي الزيارات الخارجية المسجلة</p>
                     <p id="owner-visits-count" class="text-2xl sm:text-3xl font-bold text-[#2d473b] mt-0.5">٠</p>
                 </div>
-                <span class="text-[11px] font-bold bg-white text-[#4f7765] border border-[#c8dcd1] px-2.5 py-1 rounded-full">
-                    سجل الزوار
+                <span id="owner-source-badge" class="text-[11px] font-bold bg-white text-[#4f7765] border border-[#c8dcd1] px-2.5 py-1 rounded-full">
+                    جاري التحميل...
                 </span>
             </div>
 
@@ -1511,7 +1511,7 @@
         selectAdhkarTab('morning');
 
         /* =====================================================================
-           Secret Owner Statistics Panel & Visitor Tracking (Local Storage)
+           Secret Owner Statistics Panel & Visitor Tracking (Firebase Realtime Database + Local Fallback)
            ===================================================================== */
         const OWNER_FLAG_KEY = 'is_owner';
         const VISITS_LOG_KEY = 'sadaqah_hasan_external_visits';
@@ -1559,15 +1559,27 @@
             }
         }
 
-        function recordExternalVisit() {
+        function saveLocalVisit(entry) {
             try {
-                const entry = buildVisitEntry();
                 const visits = readLocalVisits();
                 visits.unshift(entry);
                 if (visits.length > 200) visits.length = 200;
                 localStorage.setItem(VISITS_LOG_KEY, JSON.stringify(visits));
             } catch (err) {
-                console.error('Error recording visit:', err);
+                console.error('Error saving local visit:', err);
+            }
+        }
+
+        async function recordExternalVisit() {
+            const entry = buildVisitEntry();
+            saveLocalVisit(entry);
+
+            if (window.sadaqahFirebase && typeof window.sadaqahFirebase.recordVisit === 'function') {
+                try {
+                    await window.sadaqahFirebase.recordVisit(entry);
+                } catch (err) {
+                    console.warn('RTDB write failed, kept in localStorage:', err);
+                }
             }
         }
 
@@ -1639,37 +1651,59 @@
             }
         });
 
-        function renderOwnerStats() {
-            const visits = readLocalVisits();
-            document.getElementById('owner-visits-count').textContent = toArabicNumbers(visits.length);
+        function paintVisitsList(visits, totalCount, isLive) {
+            document.getElementById('owner-visits-count').textContent = toArabicNumbers(totalCount);
+            const badgeEl = document.getElementById('owner-source-badge');
+            if (badgeEl) {
+                badgeEl.textContent = isLive ? 'متصل • Firebase' : 'محلي (احتياطي)';
+            }
+
             const listEl = document.getElementById('owner-visits-list');
             listEl.innerHTML = '';
 
-            if (visits.length === 0) {
+            if (!visits || visits.length === 0) {
                 listEl.innerHTML = '<li class="text-center text-[#5a6962] py-6 bg-[#eef4f0]/60 rounded-2xl">لا توجد زيارات خارجية مسجلة حتى الآن</li>';
                 return;
             }
 
             visits.forEach((visit, idx) => {
                 const deviceLabel = visit.device || 'كمبيوتر';
+                const displayLine = (visit.display || '').replace(` • ${deviceLabel}`, '');
                 const li = document.createElement('li');
                 li.className = 'flex items-center justify-between gap-2 bg-[#eef4f0]/60 border border-[#c8dcd1] px-3.5 py-2.5 rounded-xl';
                 li.innerHTML = `
                     <div class="text-right">
-                        <span class="block text-[#1f2924] font-medium">${visit.display.replace(` • ${deviceLabel}`, '')}</span>
+                        <span class="block text-[#1f2924] font-medium">${displayLine}</span>
                         <span class="inline-block mt-1 text-[11px] font-bold text-[#2d473b] bg-white border border-[#c8dcd1] px-2 py-0.5 rounded-full">الجهاز: ${deviceLabel}</span>
                     </div>
-                    <span class="text-[11px] text-[#5a6962] shrink-0">#${toArabicNumbers(visits.length - idx)}</span>
+                    <span class="text-[11px] text-[#5a6962] shrink-0">#${toArabicNumbers(totalCount - idx)}</span>
                 `;
                 listEl.appendChild(li);
             });
         }
 
+        async function renderOwnerStats() {
+            // Render local fallback immediately, then refresh with live Firebase RTDB data
+            const localVisits = readLocalVisits();
+            paintVisitsList(localVisits, localVisits.length, false);
+
+            if (window.sadaqahFirebase && typeof window.sadaqahFirebase.fetchStats === 'function') {
+                try {
+                    const live = await window.sadaqahFirebase.fetchStats();
+                    if (live) {
+                        paintVisitsList(live.visits, live.totalCount, true);
+                    }
+                } catch (err) {
+                    console.warn('RTDB fetch failed, showing local fallback:', err);
+                }
+            }
+        }
+
         function toggleOwnerModal(show) {
             const modal = document.getElementById('owner-modal');
             if (show) {
-                renderOwnerStats();
                 modal.classList.remove('hidden');
+                renderOwnerStats();
             } else {
                 modal.classList.add('hidden');
             }
@@ -1682,10 +1716,97 @@
         function clearVisitorLogs() {
             localStorage.removeItem(VISITS_LOG_KEY);
             renderOwnerStats();
-            showToast('تم مسح سجل الزيارات');
+            showToast('تم مسح السجل المحلي (سجل Firebase محفوظ)');
         }
 
-        checkOwnerAndTrackVisit();
+        // Start tracking once Firebase module is ready (or after short fallback)
+        window.addEventListener('sadaqah-firebase-ready', () => {
+            if (!window.__sadaqahVisitChecked) {
+                window.__sadaqahVisitChecked = true;
+                checkOwnerAndTrackVisit();
+            }
+        });
+        setTimeout(() => {
+            if (!window.__sadaqahVisitChecked) {
+                window.__sadaqahVisitChecked = true;
+                checkOwnerAndTrackVisit();
+            }
+        }, 1200);
+    </script>
+
+    <!-- Firebase Realtime Database Integration (Project: sadaqah-haj-hassan) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getDatabase,
+            ref,
+            push,
+            get,
+            query,
+            limitToLast,
+            runTransaction,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBLXaE97dhdFTP6Uqof2RmW30fK8jlkTcM",
+            authDomain: "sadaqah-haj-hassan.firebaseapp.com",
+            databaseURL: "https://sadaqah-haj-hassan-default-rtdb.firebaseio.com",
+            projectId: "sadaqah-haj-hassan",
+            storageBucket: "sadaqah-haj-hassan.firebasestorage.app",
+            messagingSenderId: "258776882810",
+            appId: "1:258776882810:web:1d35c469d819d5d1d365c3"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getDatabase(app);
+
+            window.sadaqahFirebase = {
+                async recordVisit(entry) {
+                    const visitData = {
+                        timestamp: entry.timestamp,
+                        device: entry.device,
+                        display: entry.display,
+                        createdAt: serverTimestamp()
+                    };
+                    await push(ref(db, "visits"), visitData);
+                    await runTransaction(ref(db, "stats/totalVisits"), (current) => {
+                        return (typeof current === "number" ? current : 0) + 1;
+                    });
+                },
+                async fetchStats() {
+                    const [totalSnap, visitsSnap] = await Promise.all([
+                        get(ref(db, "stats/totalVisits")),
+                        get(query(ref(db, "visits"), limitToLast(200)))
+                    ]);
+
+                    const visits = [];
+                    if (visitsSnap.exists()) {
+                        const raw = visitsSnap.val() || {};
+                        Object.keys(raw).forEach((key) => {
+                            const data = raw[key];
+                            if (data && data.display) {
+                                visits.push(data);
+                            }
+                        });
+                        visits.sort((a, b) => {
+                            const ta = typeof a.createdAt === "number" ? a.createdAt : (Date.parse(a.timestamp) || 0);
+                            const tb = typeof b.createdAt === "number" ? b.createdAt : (Date.parse(b.timestamp) || 0);
+                            return tb - ta;
+                        });
+                    }
+
+                    const summaryTotal = totalSnap.exists() ? (Number(totalSnap.val()) || 0) : 0;
+                    const totalCount = Math.max(summaryTotal, visits.length);
+                    return { visits, totalCount };
+                }
+            };
+        } catch (err) {
+            console.warn("Firebase RTDB initialization failed:", err);
+        } finally {
+            window.dispatchEvent(new Event("sadaqah-firebase-ready"));
+        }
     </script>
 </body>
 </html>
